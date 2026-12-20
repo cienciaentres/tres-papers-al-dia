@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-UA = {"User-Agent": "tres-papers-al-dia/1.0 (github.com/splash2030)"}
+UA = {"User-Agent": "tres-papers-al-dia/1.0 (github.com/cienciaentres)"}
 NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 
 # Áreas variadas y entendibles; rotan cada día para dar variedad.
@@ -258,7 +258,7 @@ def main():
     (DATA / "feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0"><channel><title>Ciencia en tres</title>'
-        '<link>https://splash2030.github.io/tres-papers-al-dia/</link>'
+        '<link>https://cienciaentres.github.io/tres-papers-al-dia/</link>'
         '<description>Tres papers al día en español llano</description>\n'
         + _items + "</channel></rss>\n", encoding="utf-8")
     print(f"Traducción: Google {tr.stats['google']}, "

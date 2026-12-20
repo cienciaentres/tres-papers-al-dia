@@ -12,7 +12,7 @@ for p in data["papers"]:
     lines.append(f"*{p.get('area','')}*\n")
     lines.append((p.get('descubierto') or p.get('summary_es') or '')+"\n")
     lines.append(f"[Fuente original]({p.get('url','')})\n")
-lines.append("\nMás en https://splash2030.github.io/tres-papers-al-dia/")
+lines.append("\nMás en https://cienciaentres.github.io/tres-papers-al-dia/")
 payload=json.dumps({"subject":f"Ciencia en tres · {data['date']}","body":"\n".join(lines),"status":"about_to_send"}).encode()
 req=urllib.request.Request("https://api.buttondown.com/v1/emails",data=payload,headers={"Authorization":f"Token {key}","Content-Type":"application/json","X-Buttondown-Live-Dangerously":"true"},method="POST")
 try:
