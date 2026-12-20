@@ -43,7 +43,6 @@ main{padding-bottom:20px}
 .card{background:var(--card);border:1px solid var(--border-soft);border-radius:28px;padding:30px 30px 24px;display:flex;flex-direction:column}
 .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .pill{background:var(--sage-soft);color:var(--sage-dark);border-radius:999px;padding:6px 14px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.num{font-family:var(--serif);font-style:italic;color:var(--faint);font-size:1rem}
 .card h2{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
 .authors{color:var(--muted);font-size:.88rem;margin:0 0 22px}
 details{border-top:1px solid var(--border-soft)}
@@ -103,7 +102,7 @@ function render(data){
     "Fichas del "+fmt(data.date)+", en español llano.";
   document.getElementById("cards").innerHTML=data.papers.map((p,i)=>`
   <article class="card">
-    <div class="card-top"><span class="pill">${esc(p.area)}</span><span class="num">0${i+1}</span></div>
+    <div class="card-top"><span class="pill">${esc(p.area)}</span></div>
     <h2>${esc(p.title_es)}</h2>
     <p class="authors">${esc((p.authors||[]).join(", "))}</p>
     <details${i===0?" open":""}><summary>Qué han descubierto <span class="chev" aria-hidden="true">→</span></summary><p>${esc(p.que_han_descubierto)}</p></details>
