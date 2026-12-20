@@ -35,8 +35,10 @@ header{padding:16px 0 0}
 /* «Días anteriores» y «RSS» escritos a mano en rojo, sin botón */
 .top-link{display:inline-block;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;color:#C81E1E;text-decoration:none;white-space:nowrap;transform:rotate(-1.5deg)}
 .top-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-form.subscribe{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border-soft);border-radius:999px;padding:5px 5px 5px 16px}
-form.subscribe input{border:0;background:transparent;font:inherit;font-size:.88rem;color:var(--ink);outline:none;width:150px}
+/* Hueco del correo más corto y botón «Suscribirse» fuera, a la derecha */
+form.subscribe{display:flex;gap:10px;align-items:center}
+form.subscribe input{border:1px solid var(--border-soft);background:var(--card);border-radius:999px;padding:0 16px;min-height:46px;font:inherit;font-size:.88rem;color:var(--ink);outline:none;width:112px}
+form.subscribe input:focus{border-color:#C81E1E}
 form.subscribe input::placeholder{color:var(--faint)}
 /* Botón «Suscribirse» sello antiguo (nº 2 elegido por Bilma) */
 form.subscribe button{cursor:pointer;background:transparent;color:#C81E1E;font-family:"Caveat",cursive;font-size:1.45rem;font-weight:700;line-height:1;border:2px solid #C81E1E;outline:1px dashed rgba(200,30,30,.55);outline-offset:-6px;border-radius:8px;min-height:46px;padding:4px 18px;transform:rotate(-1.2deg);transition:transform .15s}
