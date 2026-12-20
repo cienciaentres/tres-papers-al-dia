@@ -254,7 +254,7 @@ img,svg,canvas{max-width:100%}
   filter:drop-shadow(0 7px 10px rgba(90,64,30,.16));
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .card.open .nota-clip{opacity:1;visibility:visible;transition:opacity .3s ease}
-.nota-clip .clip{position:absolute;top:-21px;left:18px;width:27px;height:58px;overflow:visible;
+.nota-clip .clip{position:absolute;top:-22px;left:-7px;width:18px;height:38px;overflow:visible;
   transform:rotate(-4deg);filter:drop-shadow(1px 2px 2px rgba(90,64,30,.28))}
 .nota-clip .doblez{position:absolute;right:0;bottom:0;width:24px;height:24px;
   background:linear-gradient(315deg,transparent 49%,#EFE0BE 50%,#FFF6DE 100%);
@@ -267,14 +267,16 @@ img,svg,canvas{max-width:100%}
 @keyframes nota-pop{0%{transform:scale(.7) rotate(-2deg)}100%{transform:scale(1) rotate(1deg)}}
 @media(min-width:641px) and (max-width:920px){
   .nota-clip{top:20px;left:134px;right:20px;padding:13px 16px 15px 18px}
-  .nota-clip .nota-dice{font-size:1.7rem}}
+  .nota-clip .nota-dice{font-size:1.7rem}
+  .nota-clip .clip{top:-18px;left:-6px;width:16px;height:34px}}
 @media(max-width:640px){
   .nota-clip{top:18px;left:112px;right:16px;padding:12px 14px 14px 16px}
   .nota-clip .nota-dice{font-size:1.5rem}
-  .nota-clip .clip{top:-18px;left:15px;width:23px;height:49px}}
+  .nota-clip .clip{top:-16px;left:-6px;width:15px;height:32px}}
 @media(orientation:landscape) and (max-height:540px) and (min-width:640px){
   .nota-clip{top:16px;left:102px;right:14px;padding:10px 12px 12px 14px}
-  .nota-clip .nota-dice{font-size:1.35rem}}
+  .nota-clip .nota-dice{font-size:1.35rem}
+  .nota-clip .clip{top:-14px;left:-6px;width:15px;height:32px}}
 @media(prefers-reduced-motion:reduce){.nota-clip{transition:none}.nota-clip.pop{animation:none}}
 </style>
 </head>
