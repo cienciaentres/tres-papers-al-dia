@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres papers al día</title>
+<meta name="description" content="Tres descubrimientos científicos al día, en español llano.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+:root{--cream:#fff8ec;--paper:#fffdf7;--amber:#d97706;--orange:#f59e0b;--soft:#fde8c8;--ink:#43302b;--muted:#8a6d5c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);
+font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+header{max-width:1180px;margin:0 auto;padding:18px 20px 4px;display:flex;
+justify-content:space-between;align-items:baseline;gap:16px}
+.newsletter{font-size:.82rem;color:var(--amber);text-decoration:none;
+border-bottom:1px dotted var(--orange);white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);margin:.2em 0 .1em;font-weight:600}
+.sub{color:var(--muted);margin:0 0 26px;font-style:italic}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--soft);border-top:6px solid var(--orange);
+border-radius:14px;padding:22px 22px 16px;box-shadow:0 6px 22px rgba(217,119,6,.10);
+display:flex;flex-direction:column}
+.area{font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.14em;
+text-transform:uppercase;color:var(--amber);font-weight:700}
+.card h2{font-size:1.28rem;line-height:1.3;margin:.45em 0 .3em}
+.authors{color:var(--muted);font-size:.86rem;margin:0 0 14px}
+details{border-top:1px solid var(--soft);padding:4px 0}
+summary{cursor:pointer;padding:9px 2px;font-weight:600;list-style:none;
+display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--orange);font-size:1.1rem;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:2px 2px 14px;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1}}
+.source{margin-top:auto;padding-top:14px;font-size:.75rem;color:var(--muted)}
+.source a{color:var(--muted)}
+.archive{margin-top:44px;border-top:1px solid var(--soft);padding-top:18px}
+.archive h2{font-size:1.1rem}
+.archive ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.archive button{font:inherit;font-size:.85rem;background:var(--paper);
+border:1px solid var(--soft);border-radius:999px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+.archive button:hover,.archive button.activo{background:var(--soft)}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 34px;color:var(--muted);font-size:.82rem}
+.aviso{background:var(--soft);border-radius:12px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <span>📚</span>
+  <a class="newsletter" href="#newsletter">Suscribirse a la newsletter</a>
+</header>
+<main>
+  <h1>Tres papers al día</h1>
+  <p class="sub" id="fecha">Tres descubrimientos científicos, en español llano.</p>
+  <section class="cards" id="cards" aria-live="polite">
+    <p class="aviso">Cargando las fichas de hoy…</p>
+  </section>
+  <section class="archive">
+    <h2>Histórico por fechas</h2>
+    <ul id="archive"></ul>
+  </section>
+</main>
+<footer id="newsletter">
+  <p>La newsletter llegará pronto: tres fichas en tu correo, sin ruido.
+  Los resúmenes se generan desde el abstract oficial de cada paper;
+  la fuente original va enlazada en cada tarjeta.</p>
+</footer>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("es-ES",
+  {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function render(data){
+  document.getElementById("fecha").textContent=
+    "Fichas del "+fmt(data.date)+", en español llano.";
+  document.getElementById("cards").innerHTML=data.papers.map(p=>`
+  <article class="card">
+    <span class="area">${esc(p.area)}</span>
+    <h2>${esc(p.title_es)}</h2>
+    <p class="authors">${esc((p.authors||[]).join(", "))}</p>
+    <details><summary>Qué han descubierto</summary><p>${esc(p.que_han_descubierto)}</p></details>
+    <details><summary>Cómo llegaron ahí</summary><p>${esc(p.como_llegaron_ahi)}</p></details>
+    <details><summary>Para qué sirve</summary><p>${esc(p.para_que_sirve)}</p></details>
+    <p class="source">Fuente original: <a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(p.source_name)}</a>
+    · ${esc(p.title_original)}</p>
+  </article>`).join("");
+}
+async function load(path){
+  const r=await fetch(path,{cache:"no-cache"});
+  if(!r.ok)throw new Error(path);
+  render(await r.json());
+}
+(async()=>{
+  try{await load("data/today.json");}
+  catch(e){document.getElementById("cards").innerHTML=
+    '<p class="aviso">Aún no hay fichas generadas. Vuelve en un rato.</p>';}
+  try{
+    const idx=await (await fetch("data/archive.json",{cache:"no-cache"})).json();
+    const ul=document.getElementById("archive");
+    ul.innerHTML=idx.dates.map(d=>`<li><button data-d="${d}">${fmt(d)}</button></li>`).join("");
+    ul.addEventListener("click",async e=>{
+      const b=e.target.closest("button");if(!b)return;
+      ul.querySelectorAll("button").forEach(x=>x.classList.remove("activo"));
+      b.classList.add("activo");
+      await load("data/archive/"+b.dataset.d+".json");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

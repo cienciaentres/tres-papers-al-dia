@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Genera las tres tarjetas científicas del día desde arXiv (sin clave).
+
+- Elige 3 papers recientes de áreas distintas (rotando por fecha).
+- Traduce título y resumen al español con Argos Translate offline
+  (ctranslate2 + sentencepiece, gratuito y sin clave; si la traducción
+  falla, deja el inglés como respaldo y nunca se detiene).
+- Escribe data/today.json, data/archive/<fecha>.json y data/archive.json.
+Los textos de los desplegables se construyen desde el resumen oficial
+del paper: qué han descubierto (inicio), cómo llegaron ahí (método) y
+para qué sirve (cierre/aplicaciones), en español llano.
+"""
+import json, os, re, sys, urllib.parse, urllib.request, zipfile
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+UA = {"User-Agent": "tres-papers-al-dia/1.0 (github.com/splash2030)"}
+NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
+
+# Áreas variadas y entendibles; rotan cada día para dar variedad.
+AREAS = [
+    ("astro-ph.EP", "Espacio y planetas"), ("q-bio.NC", "Cerebro y vida"),
+    ("physics.ao-ph", "Clima y atmósfera"), ("cs.AI", "Inteligencia artificial"),
+    ("cond-mat.mtrl-sci", "Materiales"), ("q-bio.PE", "Naturaleza y evolución"),
+    ("astro-ph.GA", "Galaxias"), ("physics.med-ph", "Salud y medicina"),
+    ("cs.RO", "Robótica"), ("physics.flu-dyn", "Física de cada día"),
+    ("q-bio.BM", "Moléculas de la vida"), ("eess.SP", "Señales y sonido"),
+]
+
+# --- Traducción offline (mismo enfoque probado en tu-guia-ia) ---
+ARGOS_MODEL_URL = "https://argos-net.com/v1/translate-en_es-1_0.argosmodel"
+MODEL_DIR = Path(os.environ.get(
+    "ARGOS_MODEL_DIR",
+    Path.home() / ".cache" / "tu-guia-ia" / "translate-en_es"))
+
+class Translator:
+    def __init__(self):
+        self.ok = False
+        try:
+            import ctranslate2, sentencepiece as spm
+            self._ensure_model()
+            inner = next(MODEL_DIR.glob("*/model")).parent
+            self.sp = spm.SentencePieceProcessor(
+                model_file=str(inner / "sentencepiece.model"))
+            self.tr = ctranslate2.Translator(
+                str(inner / "model"), device="cpu", inter_threads=1)
+            self.ok = True
+        except Exception as e:
+            print(f"[aviso] sin traducción offline: {e}", file=sys.stderr)
+
+    def _ensure_model(self):
+        if list(MODEL_DIR.glob("*/model/model.bin")):
+            return
+        MODEL_DIR.mkdir(parents=True, exist_ok=True)
+        zpath = MODEL_DIR / "model.argosmodel"
+        req = urllib.request.Request(ARGOS_MODEL_URL, headers=UA)
+        with urllib.request.urlopen(req, timeout=120) as r, open(zpath, "wb") as f:
+            f.write(r.read())
+        with zipfile.ZipFile(zpath) as z:
+            z.extractall(MODEL_DIR)
+        zpath.unlink(missing_ok=True)
+
+    def _one(self, text):
+        toks = self.sp.encode(text, out_type=str)
+        out = self.tr.translate_batch([toks], beam_size=4)[0].hypotheses[0]
+        return self.sp.decode(out).strip()
+
+    def es(self, text):
+        text = clean(" ".join((text or "").split()))
+        if not text or not self.ok:
+            return text
+        try:
+            res = self._one(text)
+            if res == text and ": " in text:  # títulos con dos puntos
+                a, b = text.split(": ", 1)
+                res = f"{self._one(a)}: {self._one(b)}"
+            if res == text and len(text) > 40:  # reintento por frases
+                res = " ".join(self._one(x) for x in sentences(text)) or text
+            return res or text
+        except Exception:
+            return text
+
+def clean(text):
+    # Quita LaTeX de los resúmenes de arXiv ($...$, \\sim, etc.)
+    text = re.sub(r"\$([^$]*)\$", lambda m: re.sub(
+        r"\\[a-zA-Z]+", " ", m.group(1)).replace("{", "").replace("}", ""), text)
+    text = re.sub(r"\\[a-zA-Z]+", " ", text)
+    return " ".join(text.replace("$", "").split())
+
+def fetch_area(cat, n=12):
+    q = urllib.parse.urlencode({
+        "search_query": f"cat:{cat}", "start": 0, "max_results": n,
+        "sortBy": "submittedDate", "sortOrder": "descending"})
+    req = urllib.request.Request(
+        f"https://export.arxiv.org/api/query?{q}", headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    papers = []
+    for e in root.findall("a:entry", NS):
+        title = " ".join(e.findtext("a:title", "", NS).split())
+        summary = " ".join(e.findtext("a:summary", "", NS).split())
+        url = e.findtext("a:id", "", NS).strip()
+        authors = [a.findtext("a:name", "", NS)
+                   for a in e.findall("a:author", NS)]
+        prim = e.find("arxiv:primary_category", NS)
+        primary = prim.get("term", "") if prim is not None else ""
+        published = e.findtext("a:published", "", NS)[:10]
+        # Filtros de legibilidad: resumen con sustancia, título no kilométrico.
+        if (len(summary) >= 450 and 25 <= len(title) <= 140 and url
+                and primary == cat and summary.count("$") <= 6):
+            papers.append(dict(title=title, summary=summary, url=url,
+                               authors=authors[:4], published=published))
+    return papers
+
+def sentences(text):
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text)
+    return [p.strip() for p in parts if len(p.strip()) > 30]
+
+METHOD_WORDS = ("we use", "we present", "we propose", "we show", "we develop",
+                "we model", "we measure", "we perform", "we introduce",
+                "using", "based on", "experiment", "simulation", "data from",
+                "observations", "we find", "we demonstrate", "we report")
+USE_WORDS = ("may", "could", "potential", "application", "implication",
+             "future", "enable", "important for", "suggest", "highlight",
+             "open", "provide", "useful", "advance")
+
+def build_card(paper, area_label, tr):
+    s = sentences(paper["summary"])
+    if len(s) < 3:
+        s = s + [paper["summary"]]
+    discovered = " ".join(s[:2])
+    method = next((x for x in s[1:] if any(w in x.lower()
+                   for w in METHOD_WORDS)), s[len(s) // 2])
+    useful = next((x for x in reversed(s) if any(w in x.lower()
+                   for w in USE_WORDS)), s[-1])
+    return {
+        "area": area_label,
+        "title_es": tr.es(paper["title"]),
+        "title_original": paper["title"],
+        "authors": paper["authors"],
+        "published": paper["published"],
+        "que_han_descubierto": tr.es(discovered),
+        "como_llegaron_ahi": tr.es(method),
+        "para_que_sirve": tr.es(useful),
+        "source_name": "arXiv",
+        "source_url": paper["url"],
+    }
+
+def main():
+    today = date.today()
+    seed = today.toordinal()
+    chosen, used_urls = [], set()
+    # Tres áreas distintas según el día; si una falla, se prueba la siguiente.
+    order = [AREAS[(seed + i * 4) % len(AREAS)] for i in range(len(AREAS))]
+    tr = Translator()
+    for cat, label in order:
+        if len(chosen) >= 3:
+            break
+        try:
+            papers = fetch_area(cat)
+        except Exception as e:
+            print(f"[aviso] {cat}: {e}", file=sys.stderr)
+            continue
+        for p in papers:
+            if p["url"] not in used_urls:
+                used_urls.add(p["url"])
+                chosen.append(build_card(p, label, tr))
+                break
+    if len(chosen) < 3:
+        print(f"ERROR: solo {len(chosen)} papers; no se toca nada.",
+              file=sys.stderr)
+        return 1
+    payload = {
+        "date": today.isoformat(),
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "papers": chosen,
+    }
+    (DATA / "archive").mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    (DATA / "today.json").write_text(text, encoding="utf-8")
+    (DATA / "archive" / f"{today.isoformat()}.json").write_text(
+        text, encoding="utf-8")
+    dates = sorted((p.stem for p in (DATA / "archive").glob("*.json")),
+                   reverse=True)
+    (DATA / "archive.json").write_text(
+        json.dumps({"dates": dates}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+    print(f"OK {today}: " + " | ".join(c["title_es"][:60] for c in chosen))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
