@@ -43,6 +43,10 @@ form.subscribe button:hover{background:#A81616}
 .eyebrow{display:inline-block;background:var(--pill);color:var(--muted);border:1px solid var(--border-soft);border-radius:999px;padding:6px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.05rem,5vw,3rem);line-height:1.1;letter-spacing:-.02em;margin:14px 0 10px}
 .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);margin:0}
+/* «Volver a hoy» escrito a mano en rojo, sin sello */
+.sub .volver-hoy{display:inline-block;font-family:"Caveat",cursive;font-style:normal;font-weight:700;
+  font-size:1.75rem;line-height:1;color:#C81E1E;text-decoration:none;transform:rotate(-1.5deg)}
+.sub .volver-hoy:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 main{padding-bottom:20px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
 @media(max-width:920px){.cards{grid-template-columns:1fr;max-width:640px;margin:0 auto}.hero{padding:16px 8px 20px}}
@@ -178,7 +182,7 @@ footer p{max-width:560px;margin:0 auto}
     </div>
     <div class="hero">
       <h1 data-es="Días anteriores" data-en="Previous days">Días anteriores</h1>
-      <p class="sub" id="sub"><span data-es="Toca un día para ver sus tres fichas." data-en="Tap a day to see its three cards.">Toca un día para ver sus tres fichas.</span> <a href="./" data-es="← Volver a hoy" data-en="← Back to today">← Volver a hoy</a></p>
+      <p class="sub" id="sub"><a class="volver-hoy" href="./" data-es="← Volver a hoy" data-en="← Back to today">← Volver a hoy</a></p>
     </div>
   </header>
   <main>
