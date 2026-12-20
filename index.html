@@ -6,6 +6,9 @@
 <title>Ciencia en tres</title>
 <meta name="description" content="Tres descubrimientos científicos al día, en español llano.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F5EFE3;--bg-soft:#EFE6D4;--card:#FFFCF4;--card-2:#FBF6EA;
@@ -85,26 +88,25 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
 /* El chico traía más margen transparente: escalado para igualar tamaño con mujer y sabio */
 .card-chico .scientist .face{transform:scale(1.17);transform-origin:50% 88%}
 .scientist:focus-visible{outline:2px solid #B3402E;outline-offset:6px;border-radius:24px}
-.window{position:absolute;z-index:2;left:10px;right:10px;top:10px;bottom:10px;visibility:hidden;opacity:0;overflow-y:auto;
+.window{position:absolute;z-index:2;left:10px;right:10px;top:10px;bottom:10px;visibility:hidden;opacity:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   clip-path:circle(0px at 140px 104px);border-radius:24px;
   transition:clip-path .7s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s .7s;cursor:pointer;
   background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(91,107,79,.06) 27px 28px),linear-gradient(180deg,#FFFDF8,#FAF1DC);
   border:1px solid #E3D5B8;border-top:4px solid #C81E1E;box-shadow:0 18px 38px rgba(90,64,30,.16),0 3px 10px rgba(90,64,30,.10);
   padding:196px 24px 84px;text-align:left;display:grid;align-content:start}
+.window::-webkit-scrollbar{display:none;width:0;height:0}
 .card.open .window{visibility:visible;opacity:1;clip-path:circle(150% at 140px 104px);
   transition:clip-path .7s cubic-bezier(.22,1,.36,1),opacity .3s ease}
-.part{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s ease}
-.part.on{visibility:visible;opacity:1}
-.part .label{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:#C81E1E}
-.part p{margin:0;font-family:var(--serif);font-size:1.06rem;line-height:1.62;color:#3B2C20}
+.part{grid-area:1/1;display:none}
+.part.on{display:block;animation:fade .4s ease}
+.part .label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:#C81E1E}
+.part p{margin:0;font-family:var(--serif);font-size:.96rem;line-height:1.45;color:#3B2C20}
 .source{position:absolute;z-index:4;right:18px;bottom:14px;font-size:.78rem;margin:0;
   background:rgba(255,252,244,.85);border-radius:999px;padding:3px 10px}
 .source a{color:var(--sage-dark)}
-.stamp{position:absolute;z-index:6;bottom:48px;right:18px;transform:rotate(-6deg);pointer-events:none;
-  font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(200,30,30,.78);border:2px solid rgba(200,30,30,.65);outline:1px solid rgba(200,30,30,.45);outline-offset:3px;
-  border-radius:4px;padding:7px 12px 6px 14px;background:rgba(255,252,244,.35);
+.stamp{position:absolute;z-index:6;bottom:38px;right:12px;width:104px;height:104px;transform:rotate(6deg);pointer-events:none;mix-blend-mode:multiply;
   opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.stamp svg{width:100%;height:100%;display:block;overflow:visible}
 /* El sello solo en el estado inicial; abierto taparía el texto */
 .card.open .stamp{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 @media(max-width:560px){.wrap{padding:0 16px}.card{padding:18px 18px 16px;min-height:620px}.card-head{gap:12px}
@@ -112,14 +114,14 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
   .window{padding:150px 20px 84px;left:8px;right:8px;top:8px;bottom:8px;clip-path:circle(0px at 104px 80px)}
   .card.open .window{clip-path:circle(150% at 104px 80px)}
   .part p{font-size:.98rem;line-height:1.55}
-  .stamp{bottom:46px;right:14px;font-size:.58rem;padding:5px 9px 4px 11px}}
+  .stamp{bottom:36px;right:10px;width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.scientist .face,.window,.part{transition:none}}
 
 /* Compactas: las tres a la vista sin bajar; el texto largo se desplaza dentro de la ventanita */
 .card{height:min(540px,calc(100dvh - 330px));min-height:400px}
 .scientist{width:118px;height:134px}
 .card h2{font-size:1.18rem}
-.window{padding:158px 22px 84px;clip-path:circle(0px at 112px 86px)}
+.window{padding:146px 20px 42px;clip-path:circle(0px at 112px 86px)}
 .card.open .window{clip-path:circle(150% at 112px 86px)}
 @media(max-width:920px){
   .cards{gap:12px}
@@ -128,17 +130,18 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
   .scientist{width:84px;height:96px}
   .card h2{font-size:1.02rem;margin:4px 0 4px}
   .authors{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .window{padding:112px 18px 66px;clip-path:circle(0px at 84px 64px)}
+  .window{padding:100px 16px 40px;clip-path:circle(0px at 84px 64px)}
   .card.open .window{clip-path:circle(150% at 84px 64px)}
-  .part p{font-size:.94rem;line-height:1.5}
-  .stamp{bottom:42px;right:14px;font-size:.56rem;padding:4px 8px 3px 10px}
+  .part p{font-size:.86rem;line-height:1.38}
+  .stamp{bottom:34px;right:10px;width:76px;height:76px}
   .source{bottom:10px;right:14px;font-size:.72rem}
   .hero{padding:10px 8px 12px}
 }
 @media(max-width:560px){
   .card{height:184px;padding:12px 14px 10px}
   .scientist{width:76px;height:88px}
-  .window{padding:104px 16px 62px;clip-path:circle(0px at 76px 60px)}
+  .window{padding:94px 14px 38px;clip-path:circle(0px at 76px 60px)}
+  .part p{font-size:.84rem;line-height:1.36}
   .card.open .window{clip-path:circle(150% at 76px 60px)}
 }
 </style>
