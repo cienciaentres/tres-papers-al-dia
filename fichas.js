@@ -19,15 +19,11 @@ const ESTADOS=["con el matraz vacío, esperando",
 function selloSVG(i){
   const c="#a52a24";
   return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
-    <filter id="tinta-sello-${i}" x="-6%" y="-6%" width="112%" height="112%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="4" seed="21" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="4.6"/>
-    </filter>
     <path id="sello-t-${i}" d="M28,100 A72,72 0 0 1 172,100"/>
     <path id="sello-b-${i}" d="M28,100 A72,72 0 0 0 172,100"/>
-  </defs><g filter="url(#tinta-sello-${i})" opacity=".78">
-    <circle cx="100" cy="100" r="93" fill="none" stroke="${c}" stroke-width="7" stroke-dasharray="290 6 180 10 90 5"/>
-    <circle cx="100" cy="100" r="52" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="200 7 110 5"/>
+  </defs><g opacity=".92">
+    <circle cx="100" cy="100" r="92" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="150 4 220 5 190 4"/>
+    <circle cx="100" cy="100" r="54" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="160 4 165 4"/>
     <text font-family="Oswald,'Arial Narrow',sans-serif" font-weight="700" font-size="23" letter-spacing="7" fill="${c}"><textPath href="#sello-t-${i}" startOffset="50%" text-anchor="middle">CIENCIA</textPath></text>
     <text font-family="Oswald,'Arial Narrow',sans-serif" font-weight="700" font-size="23" letter-spacing="7" fill="${c}"><textPath href="#sello-b-${i}" startOffset="50%" text-anchor="middle">EN TRES</textPath></text>
     <circle cx="24" cy="100" r="4" fill="${c}"/><circle cx="176" cy="100" r="4" fill="${c}"/>
@@ -47,10 +43,10 @@ function fichaHTML(p,i,esc){
       <div class="card-meta">
         <h2>${esc(p.title_es)}</h2>
         <p class="authors">${esc((p.authors||[]).join(", "))}</p>
+        <p class="source"><a href="${esc(p.source_url)}" target="_blank" rel="noopener">Fuente: ${esc(p.source_name)} ↗</a></p>
       </div>
     </div>
     <div class="window" aria-hidden="true">${partes}</div>
-    <p class="source"><a href="${esc(p.source_url)}" target="_blank" rel="noopener">Fuente: ${esc(p.source_name)} ↗</a></p>
   </article>`;
 }
 // Letra un poco más pequeña hasta que el texto quepa en la ventanita

@@ -101,10 +101,10 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
 .part.on{display:block;animation:fade .4s ease}
 .part .label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:#C81E1E}
 .part p{margin:0;font-family:var(--serif);font-size:.96rem;line-height:1.45;color:#3B2C20}
-.source{position:absolute;z-index:4;right:18px;bottom:14px;font-size:.78rem;margin:0;
-  background:rgba(255,252,244,.85);border-radius:999px;padding:3px 10px}
+.source{position:static;font-size:.78rem;margin:6px 0 0}
 .source a{color:var(--sage-dark)}
-.stamp{position:absolute;z-index:6;bottom:38px;right:12px;width:104px;height:104px;transform:rotate(6deg);pointer-events:none;mix-blend-mode:multiply;
+.card.open .source{visibility:hidden}
+.stamp{position:absolute;z-index:6;bottom:38px;right:12px;width:104px;height:104px;transform:rotate(6deg);pointer-events:none;
   opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
 .stamp svg{width:100%;height:100%;display:block;overflow:visible}
 /* El sello solo en el estado inicial; abierto taparía el texto */
@@ -134,7 +134,7 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
   .card.open .window{clip-path:circle(150% at 84px 64px)}
   .part p{font-size:.86rem;line-height:1.38}
   .stamp{bottom:34px;right:10px;width:76px;height:76px}
-  .source{bottom:10px;right:14px;font-size:.72rem}
+  .source{font-size:.72rem;margin-top:4px}
   .hero{padding:10px 8px 12px}
 }
 @media(max-width:560px){
