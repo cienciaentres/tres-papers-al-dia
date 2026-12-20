@@ -106,7 +106,10 @@ footer p{max-width:560px;margin:0 auto}
 .stamp{position:absolute;z-index:6;bottom:48px;right:18px;transform:rotate(-6deg);pointer-events:none;
   font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
   color:rgba(200,30,30,.78);border:2px solid rgba(200,30,30,.65);outline:1px solid rgba(200,30,30,.45);outline-offset:3px;
-  border-radius:4px;padding:7px 12px 6px 14px;background:rgba(255,252,244,.35)}
+  border-radius:4px;padding:7px 12px 6px 14px;background:rgba(255,252,244,.35);
+  opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+/* El sello solo en el estado inicial; abierto taparía el texto */
+.card.open .stamp{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 @media(max-width:560px){.wrap{padding:0 16px}.card{padding:18px 18px 16px;min-height:620px}.card-head{gap:12px}
   .scientist{width:110px;height:126px}.card h2{font-size:1.28rem}
   .window{padding:150px 20px 84px;left:8px;right:8px;top:8px;bottom:8px;clip-path:circle(0px at 104px 80px)}
