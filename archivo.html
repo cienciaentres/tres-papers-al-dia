@@ -263,6 +263,38 @@ img,svg,canvas{max-width:100%}
   .dia li{font-size:1.04rem}
   .dia ul{padding-left:18px}
 }
+
+/* Nota con clip elegida por Bilma: el enunciado como nota de libreta
+   a la derecha del muñeco, sin palito que lo señale. */
+.nota-clip{position:absolute;z-index:4;top:26px;left:146px;right:20px;pointer-events:none;
+  transform:rotate(1deg);border:1px solid #D8C49A;border-radius:3px;padding:16px 18px 18px 20px;
+  background:repeating-linear-gradient(180deg,#FFFDF8 0 25px,rgba(46,33,24,.07) 25px 26px);
+  filter:drop-shadow(0 7px 10px rgba(90,64,30,.16));
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.card.open .nota-clip{opacity:1;visibility:visible;transition:opacity .3s ease}
+.nota-clip .clip{position:absolute;top:-14px;left:20px;width:18px;height:40px;border:3.5px solid #9A8B74;border-radius:10px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  box-shadow:inset 0 0 0 2px rgba(255,253,248,.9),1px 2px 3px rgba(90,64,30,.25)}
+.nota-clip .doblez{position:absolute;right:0;bottom:0;width:24px;height:24px;
+  background:linear-gradient(315deg,transparent 49%,#EFE0BE 50%,#FFF6DE 100%);
+  border-left:1px solid #D8C49A;border-top:1px solid #D8C49A}
+.nota-clip .nota-dice{position:relative;display:block;color:var(--ink);font-family:"Caveat",cursive;
+  font-weight:700;font-size:1.85rem;line-height:1.04;padding-bottom:8px}
+.nota-clip .nota-dice::after{content:"";position:absolute;left:2px;right:18%;bottom:2px;height:3px;border-radius:999px;
+  background:#C81E1E;opacity:.85;transform:rotate(-.6deg)}
+.nota-clip.pop{animation:nota-pop .45s cubic-bezier(.22,1.4,.36,1)}
+@keyframes nota-pop{0%{transform:scale(.7) rotate(-2deg)}100%{transform:scale(1) rotate(1deg)}}
+@media(min-width:641px) and (max-width:920px){
+  .nota-clip{top:20px;left:134px;right:20px;padding:13px 16px 15px 18px}
+  .nota-clip .nota-dice{font-size:1.7rem}}
+@media(max-width:640px){
+  .nota-clip{top:18px;left:112px;right:16px;padding:12px 14px 14px 16px}
+  .nota-clip .nota-dice{font-size:1.5rem}
+  .nota-clip .clip{top:-12px;left:16px;width:16px;height:34px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:640px){
+  .nota-clip{top:16px;left:102px;right:14px;padding:10px 12px 12px 14px}
+  .nota-clip .nota-dice{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.nota-clip{transition:none}.nota-clip.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -293,7 +325,7 @@ img,svg,canvas{max-width:100%}
   </footer>
 </div>
 <script src="idioma.js?v=20261220en"></script>
-<script src="fichas.js?v=20261220en"></script>
+<script src="fichas.js?v=20261220clip"></script>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(window.CIENCIA_LANG==="en"?"en-GB":"es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});

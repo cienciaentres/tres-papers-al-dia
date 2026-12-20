@@ -43,7 +43,7 @@ function fichaHTML(p,i,esc){
   const caras=[0,1,2,3].map(n=>
     `<img class="face${n===0?" on":""}" src="cientifico-${c.id}-${n}.svg" alt="${c.nombre}, ${ESTADOS[n]}" aria-hidden="${n!==0}">`).join("");
   const partes=PARTES.map(([titulo,campo],j)=>
-    `<section class="part p${j}" aria-hidden="true"><div class="label">${titulo}</div><p>${esc(p[campo]||p[campo.replace(/_en$/,"")])}</p></section>`).join("");
+    `<section class="part p${j}" aria-hidden="true" aria-label="${titulo}"><p>${esc(p[campo]||p[campo.replace(/_en$/,"")])}</p></section>`).join("");
   return `<article class="card card-${c.id}">
     <span class="stamp" aria-hidden="true">${selloSVG(i)}</span>
     <div class="card-head">
@@ -55,6 +55,7 @@ function fichaHTML(p,i,esc){
       </div>
     </div>
     <div class="window" aria-hidden="true">${partes}</div>
+    <div class="nota-clip" aria-hidden="true"><span class="clip"></span><span class="nota-dice"></span><span class="doblez"></span></div>
   </article>`;
 }
 // Letra FIJA y legible en todas las fichas y partes (18px en
@@ -68,6 +69,8 @@ function activarFichas(raiz){
     const win=card.querySelector(".window");
     const faces=[...btn.querySelectorAll(".face")];
     const parts=[...card.querySelectorAll(".part")];
+    const nota=card.querySelector(".nota-clip");
+    const notaTexto=nota.querySelector(".nota-dice");
     let step=0;
     const avanzar=()=>{
       // Bucle hacia adelante: inicial→1→2→3→inicial, nunca hacia atrás.
@@ -83,6 +86,10 @@ function activarFichas(raiz){
         part.setAttribute("aria-hidden",on?"false":"true");
       });
       card.classList.toggle("open",step>0);
+      if(step>0){
+        notaTexto.textContent=PARTES[step-1][0];
+        nota.classList.remove("pop"); void nota.offsetWidth; nota.classList.add("pop");
+      }
       win.setAttribute("aria-hidden",step>0?"false":"true");
       win.scrollTop=0;
     };
