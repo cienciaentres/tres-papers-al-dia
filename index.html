@@ -71,8 +71,7 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
 /* Ficha interactiva: ventanita que crece desde el matraz como una burbuja,
    tapa píldora y enunciado; una parte cada vez 1→2→3 y al revés hasta el
    matraz vacío. Aire sutil de ficha de registro de biblioteca. */
-.cards{grid-template-columns:1fr;max-width:760px;margin:0 auto}
-.card{position:relative;overflow:hidden;min-height:370px;padding:22px 26px 18px;
+.card{position:relative;overflow:hidden;min-height:700px;padding:22px 22px 18px;
   background:
   radial-gradient(circle,#EFE3C8 2.6px,rgba(160,130,80,.28) 3.1px,transparent 3.8px) 14px calc(100% - 7px)/30px 14px repeat-x,
   repeating-linear-gradient(180deg,transparent 0 27px,rgba(91,107,79,.055) 27px 28px),
@@ -87,13 +86,13 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
 .card-chico .scientist .face{transform:scale(1.17);transform-origin:50% 88%}
 .scientist:focus-visible{outline:2px solid #B3402E;outline-offset:6px;border-radius:24px}
 .window{position:absolute;z-index:2;left:10px;right:10px;top:10px;bottom:10px;visibility:hidden;opacity:0;overflow-y:auto;
-  transform:translateX(38%) scale(.06);transform-origin:168px 92px;border-radius:50%;
-  transition:transform .7s cubic-bezier(.22,1.12,.36,1),border-radius .7s ease,opacity .35s ease,visibility 0s .7s;cursor:pointer;
+  clip-path:circle(0px at 140px 104px);border-radius:24px;
+  transition:clip-path .7s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s .7s;cursor:pointer;
   background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(91,107,79,.06) 27px 28px),linear-gradient(180deg,#FFFDF8,#FAF1DC);
   border:1px solid #E3D5B8;border-top:4px solid #C81E1E;box-shadow:0 18px 38px rgba(90,64,30,.16),0 3px 10px rgba(90,64,30,.10);
-  padding:24px 28px 24px 188px;text-align:left;display:grid;align-content:center}
-.card.open .window{visibility:visible;opacity:1;transform:none;border-radius:24px;
-  transition:transform .7s cubic-bezier(.22,1.12,.36,1),border-radius .7s ease,opacity .35s ease}
+  padding:196px 24px 84px;text-align:left;display:grid;align-content:start}
+.card.open .window{visibility:visible;opacity:1;clip-path:circle(150% at 140px 104px);
+  transition:clip-path .7s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .part{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .4s ease}
 .part.on{visibility:visible;opacity:1}
 .part .label{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:#C81E1E}
@@ -101,16 +100,14 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
 .source{position:absolute;z-index:4;right:18px;bottom:14px;font-size:.78rem;margin:0;
   background:rgba(255,252,244,.85);border-radius:999px;padding:3px 10px}
 .source a{color:var(--sage-dark)}
-.stamp{position:absolute;z-index:5;bottom:48px;right:18px;transform:rotate(-6deg);pointer-events:none;
+.stamp{position:absolute;z-index:6;bottom:48px;right:18px;transform:rotate(-6deg);pointer-events:none;
   font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(200,30,30,.62);border:2px solid rgba(200,30,30,.50);outline:1px solid rgba(200,30,30,.35);outline-offset:3px;
-  border-radius:4px;padding:7px 12px 6px 14px;mix-blend-mode:multiply;opacity:.9;
-  text-shadow:0 0 1px rgba(200,30,30,.35);
-  -webkit-mask-image:radial-gradient(circle at 22% 30%,#000 0 58%,rgba(0,0,0,.72) 78%,#000 100%),repeating-linear-gradient(93deg,#000 0 3px,rgba(0,0,0,.86) 3px 4px);
-  -webkit-mask-composite:source-in;mask-composite:intersect}
-@media(max-width:560px){.wrap{padding:0 16px}.card{padding:18px 18px 16px;min-height:430px}.card-head{gap:12px}
+  color:rgba(200,30,30,.78);border:2px solid rgba(200,30,30,.65);outline:1px solid rgba(200,30,30,.45);outline-offset:3px;
+  border-radius:4px;padding:7px 12px 6px 14px;background:rgba(255,252,244,.35)}
+@media(max-width:560px){.wrap{padding:0 16px}.card{padding:18px 18px 16px;min-height:620px}.card-head{gap:12px}
   .scientist{width:110px;height:126px}.card h2{font-size:1.28rem}
-  .window{padding:20px 18px 20px 132px;left:8px;right:8px;top:8px;bottom:8px;transform-origin:118px 72px}
+  .window{padding:150px 20px 84px;left:8px;right:8px;top:8px;bottom:8px;clip-path:circle(0px at 104px 80px)}
+  .card.open .window{clip-path:circle(150% at 104px 80px)}
   .part p{font-size:.98rem;line-height:1.55}
   .stamp{bottom:46px;right:14px;font-size:.58rem;padding:5px 9px 4px 11px}}
 @media(prefers-reduced-motion:reduce){.scientist .face,.window,.part{transition:none}}
