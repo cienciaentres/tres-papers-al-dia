@@ -36,3 +36,12 @@ jobs:
             git commit -m "Tres papers del día $(date -u +%F)"
             git push
           fi
+
+      - name: Enviar newsletter
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python scripts/send_newsletter.py
+
+
+
+
