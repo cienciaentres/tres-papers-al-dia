@@ -36,13 +36,13 @@ header{padding:16px 0 0}
 .top-link{display:inline-block;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap;transform:rotate(-1.5deg)}
 .top-link.rss-link{font-size:1.85rem;letter-spacing:.02em}
 .top-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-/* Hueco del correo más corto y botón «Suscribirse» fuera, a la derecha */
-form.subscribe{display:flex;gap:10px;align-items:center}
-form.subscribe input{border:1px solid var(--border-soft);background:var(--card);border-radius:999px;padding:0 16px;min-height:46px;font:inherit;font-size:.88rem;color:var(--ink);outline:none;width:112px}
-form.subscribe input:focus{border-color:#C81E1E}
+/* Forma 4 de lado: correo a la izquierda sobre línea negra, botón sello a la derecha */
+form.subscribe{display:flex;gap:12px;align-items:flex-end}
+form.subscribe input{border:none;border-bottom:2.5px solid var(--ink);background:transparent;border-radius:0;padding:8px 4px;min-height:46px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;width:190px}
+form.subscribe input:focus{border-bottom-color:#C81E1E}
 form.subscribe input::placeholder{color:var(--faint)}
 /* Botón «Suscribirse» sello antiguo (nº 2 elegido por Bilma) */
-form.subscribe button{cursor:pointer;background:transparent;color:#C81E1E;font-family:"Caveat",cursive;font-size:1.45rem;font-weight:700;line-height:1;border:2px solid #C81E1E;outline:1px dashed rgba(200,30,30,.55);outline-offset:-6px;border-radius:8px;min-height:46px;padding:4px 18px;transform:rotate(-1.2deg);transition:transform .15s}
+form.subscribe button{cursor:pointer;background:transparent;color:#C81E1E;font-family:"Caveat",cursive;font-size:1.3rem;font-weight:700;line-height:1;border:2px solid #C81E1E;outline:1px dashed rgba(200,30,30,.55);outline-offset:-6px;border-radius:8px;min-height:42px;padding:3px 14px;transform:rotate(-1.2deg);transition:transform .15s}
 form.subscribe button:hover{transform:rotate(-1.2deg) translateY(-1px)}
 .hero{text-align:center;padding:20px 16px 24px;max-width:760px;margin:0 auto}
 .eyebrow{display:inline-block;background:var(--pill);color:var(--muted);border:1px solid var(--border-soft);border-radius:999px;padding:6px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
@@ -192,7 +192,7 @@ img,svg,canvas{max-width:100%}
   .top-right{width:100%;gap:10px 14px}
   form.subscribe{flex:1 1 340px;max-width:460px}
   form.subscribe input{flex:1 1 auto;width:auto;min-width:0;font-size:16px;min-height:48px}
-  form.subscribe button{min-height:48px;flex:none}
+  form.subscribe button{min-height:44px;flex:none}
 }
 @media(max-width:640px){
   .brand{font-size:clamp(2.15rem,11vw,2.7rem);gap:6px}
@@ -200,14 +200,14 @@ img,svg,canvas{max-width:100%}
   .topbar{gap:8px}
   .top-right{gap:4px 14px}
   form.subscribe{flex:1 1 100%;max-width:none;gap:8px}
-  form.subscribe button{font-size:1.35rem;padding:4px 14px}
+  form.subscribe button{font-size:1.22rem;padding:3px 12px}
   .top-link{font-size:1.5rem}
   .hero{padding:12px 4px 14px}
   footer{padding:36px 16px 44px}
 }
 @media(max-width:380px){
   .brand{font-size:2rem}.brand img{height:46px}
-  form.subscribe button{font-size:1.25rem;padding:4px 10px}
+  form.subscribe button{font-size:1.15rem;padding:3px 10px}
   .top-link{font-size:1.4rem}
 }
 
@@ -234,7 +234,7 @@ img,svg,canvas{max-width:100%}
 @media(orientation:landscape) and (max-height:540px) and (min-width:640px){
   .topbar{flex-wrap:nowrap;justify-content:space-between}
   .top-right{width:auto;flex-wrap:nowrap}
-  form.subscribe{flex:none}form.subscribe input{width:130px;flex:none}
+  form.subscribe{flex:none}form.subscribe input{width:160px;flex:none}
   .brand{font-size:2.2rem}.brand img{height:48px}
   .hero{padding:4px 8px 8px}h1{font-size:1.7rem}
   .cards{grid-template-columns:repeat(3,1fr);max-width:none;gap:12px}
