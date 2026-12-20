@@ -111,6 +111,33 @@ footer .fecha-pie{font-size:.8rem;color:var(--faint);margin:0 auto 10px}
   .part p{font-size:.98rem;line-height:1.55}
   .stamp{bottom:46px;right:14px;font-size:.58rem;padding:5px 9px 4px 11px}}
 @media(prefers-reduced-motion:reduce){.scientist .face,.window,.part{transition:none}}
+
+/* Compactas: las tres a la vista sin bajar; el texto largo se desplaza dentro de la ventanita */
+.card{height:min(540px,calc(100dvh - 330px));min-height:400px}
+.scientist{width:118px;height:134px}
+.card h2{font-size:1.18rem}
+.window{padding:158px 22px 84px;clip-path:circle(0px at 112px 86px)}
+.card.open .window{clip-path:circle(150% at 112px 86px)}
+@media(max-width:920px){
+  .cards{gap:12px}
+  .card{height:196px;min-height:0;padding:14px 16px 12px}
+  .card-head{gap:12px}
+  .scientist{width:84px;height:96px}
+  .card h2{font-size:1.02rem;margin:4px 0 4px}
+  .authors{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .window{padding:112px 18px 66px;clip-path:circle(0px at 84px 64px)}
+  .card.open .window{clip-path:circle(150% at 84px 64px)}
+  .part p{font-size:.94rem;line-height:1.5}
+  .stamp{bottom:42px;right:14px;font-size:.56rem;padding:4px 8px 3px 10px}
+  .source{bottom:10px;right:14px;font-size:.72rem}
+  .hero{padding:10px 8px 12px}
+}
+@media(max-width:560px){
+  .card{height:184px;padding:12px 14px 10px}
+  .scientist{width:76px;height:88px}
+  .window{padding:104px 16px 62px;clip-path:circle(0px at 76px 60px)}
+  .card.open .window{clip-path:circle(150% at 76px 60px)}
+}
 </style>
 </head>
 <body>
