@@ -1,10 +1,10 @@
 {
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T07:45:25Z",
+  "updated_at": "2026-12-20T07:48:27Z",
   "papers": [
     {
       "area": "Clima y atmósfera",
-      "title_es": "Coherencia de la resiliencia de AMOC en una jerarquía modelo",
+      "title_es": "Coherencia de la resiliencia AMOC a través de una jerarquía modelo",
       "title_original": "Coherence of AMOC resilience across a model hierarchy",
       "authors": [
         "Andreas Morr",
@@ -13,7 +13,7 @@
         "Christian Kuehn"
       ],
       "published": "2026-12-17",
-      "que_han_descubierto": "La Circulación del Cambio del Sur del Atlántico (AMOC) es un componente crítico del sistema climático global, y su potencial colapso uno de los eventos más consecuentes del cambio climático. Cuantificar la resiliencia de la AMOC, es decir, su capacidad para mantener el estado de circulación activo bajo perturbaciones externas, es por lo tanto de alta importancia científica y social.",
+      "que_han_descubierto": "La Circulación de Retorno Sur del Atlántico (AMOC) es un componente crítico del sistema climático global, y su potencial colapso uno de los eventos de inflexión climática más consiguientes. Cuantificar la resiliencia de la AMOC, es decir, su capacidad para mantener el estado de circulación activo bajo perturbaciones externas, es por lo tanto de alta importancia científica y social.",
       "como_llegaron_ahi": "Estas observaciones apuntan a posibles deficiencias en la compatibilidad modelo y los desafíos en la aplicación de conceptos de resiliencia en los sistemas del mundo real.",
       "para_que_sirve": "Nuestros hallazgos tienen implicaciones directas para la detectabilidad y anticipación de un posible colapso AMOC de señales de alerta temprana observacionales o basadas en modelos.",
       "source_name": "arXiv",
@@ -21,7 +21,7 @@
     },
     {
       "area": "Galaxias",
-      "title_es": "La evolución de la fracción r-process en el disco de Vía Láctea",
+      "title_es": "La evolución de la fracción r-proceso en el disco de Vía Láctea",
       "title_original": "The Evolution of the r-Process Fraction in the Milky Way Disk",
       "authors": [
         "Erin Huntzinger",
@@ -29,9 +29,9 @@
         "Stefano Valenti"
       ],
       "published": "2026-12-17",
-      "que_han_descubierto": "Se piensa que el enriquecimiento relativo de elementos formados por diferentes procesos de captura de neutrones evoluciona con el tiempo, y la observación de elementos pesados en atmósferas estelares hechas por captura de neutrones proporciona información sobre la evolución de la composición química de la Vía Láctea. Sin embargo, no está claro cuántos eventos de enriquecimiento han ocurrido para producir los elementos que observamos hoy, particularmente en el disco Galáctico, donde las estrellas contienen contribuciones a las abundancias de varias generaciones de eventos de neutrones.",
-      "como_llegaron_ahi": "En este trabajo, presentamos un nuevo método para aislar la fracción de las abundancias estelares de neutrones que fueron producidas por la nucleosíntesis rápida de la captura de neutrones (el proceso r) en el disco de la Vía Láctea, ajustando los patrones de abundancia de neutrones de estrellas con un modelo de dos componentes.",
-      "para_que_sirve": "Nuestro método es más robusto para los elementos más pesados de la captura de neutrones (Sm, Eu, Gd, Dy) cuya producción está dominada por el proceso r, mientras que los elementos de la captura de neutrones producidos principalmente por otros procesos pueden requerir un modelo más complejo.",
+      "que_han_descubierto": "Se piensa que el enriquecimiento relativo de elementos formados por diferentes procesos de captura de neutrones evoluciona con el tiempo, y la observación de elementos pesados en atmósferas estelares hechas por captura de neutrones proporciona información sobre la evolución de la composición química de la Vía Láctea. Sin embargo, no está claro cuántos eventos de enriquecimiento han ocurrido para producir los elementos que observamos hoy, especialmente en el disco Galáctico, donde las estrellas contienen contribuciones a las abundancias de varias generaciones de neutrones.",
+      "como_llegaron_ahi": "En este trabajo, presentamos un nuevo método para aislar la fracción de las abundancias estelares de neutrones observados que fueron producidas por la nucleosíntesis rápida de la captura de neutrones (el proceso r) en el disco de la Vía Láctea ajustando los patrones de abundancia de neutrones de estrellas con un modelo de dos componentes.",
+      "para_que_sirve": "Nuestro método es más robusto para los elementos de la cámara de neutrones más pesados (Sm, Eu, Gd, Dy) cuya producción está dominada por el proceso r, mientras que los elementos de la captura de neutrones producidos principalmente por otros procesos pueden requerir un modelo más complejo.",
       "source_name": "arXiv",
       "source_url": "http://arxiv.org/abs/2612.29290v1"
     },
@@ -46,9 +46,9 @@
         "Rebecca Bartke-Croughan"
       ],
       "published": "2026-12-17",
-      "que_han_descubierto": "Los programas de anticuerpos terapéuticos exigen cada vez más que la fijación de alta afinidad: anticuerpos que modulan objetivos difíciles, distinguen los estrechamente relacionados y conservan la función en formatos avanzados tales como bispecificos. Diseñar tales anticuerpos computacionalmente, de secuencia sola, es un objetivo de larga data.",
+      "que_han_descubierto": "Los programas anticuerpos terapéuticos exigen cada vez más que una fijación de alta afinidad: anticuerpos que modulan objetivos difíciles, distinguen los estrechamente relacionados y conservan la función en formatos avanzados como biespecíficos. Diseñar tales anticuerpos computacionalmente, de secuencia sola, es un objetivo de larga data.",
       "como_llegaron_ahi": "Con Latent-X3, presentamos un modelo de IA de frontera que representa un paso significativo hacia el diseño de cero instantáneas de puntos de partida terapéuticos.",
-      "para_que_sirve": "Estos avances reflejan la precisión y fiabilidad del diseño de Latent-X3, demostrada más adelante por la unión selectiva en siete objetivos, tres estructuras experimentales que coinciden con los complejos anticuerpos diseñados a la precisión atómica y una tasa de éxito del 100% a nivel de destino en 24 antígenos de referencia.",
+      "para_que_sirve": "Estos avances reflejan la precisión y fiabilidad del diseño de Latent-X3, demostrada aún más por la unión selectiva en siete objetivos, tres estructuras experimentales que coinciden con los complejos anticuerpos diseñados a la precisión atómica y una tasa de éxito del 100% a nivel de destino en 24 antígenos de referencia.",
       "source_name": "arXiv",
       "source_url": "http://arxiv.org/abs/2612.28900v1"
     }
