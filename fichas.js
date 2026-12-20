@@ -55,7 +55,7 @@ function fichaHTML(p,i,esc){
       </div>
     </div>
     <div class="window" aria-hidden="true">${partes}</div>
-    <div class="nota-clip" aria-hidden="true"><span class="clip"></span><span class="nota-dice"></span><span class="doblez"></span></div>
+    <div class="nota-clip" aria-hidden="true"><svg class="clip" viewBox="0 0 30 64" aria-hidden="true" focusable="false"><defs><linearGradient id="clip-metal-${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E675C"/><stop offset=".32" stop-color="#CFC8BA"/><stop offset=".52" stop-color="#F4EFE3"/><stop offset=".74" stop-color="#A79C8A"/><stop offset="1" stop-color="#5F584E"/></linearGradient></defs><path d="M18 56V24a3 3 0 0 0-6 0v26a6 6 0 0 0 12 0V16a9 9 0 0 0-18 0v42" fill="none" stroke="#5A5145" stroke-width="4.1" stroke-linecap="round" opacity=".38" transform="translate(.8 1.1)"/><path d="M18 56V24a3 3 0 0 0-6 0v26a6 6 0 0 0 12 0V16a9 9 0 0 0-18 0v42" fill="none" stroke="url(#clip-metal-${i})" stroke-width="3.2" stroke-linecap="round"/><path d="M18 56V24a3 3 0 0 0-6 0v26a6 6 0 0 0 12 0V16a9 9 0 0 0-18 0v42" fill="none" stroke="#FFFDF6" stroke-width="1" stroke-linecap="round" opacity=".65" transform="translate(-.75 -.75)"/></svg><span class="nota-dice"></span><span class="doblez"></span></div>
   </article>`;
 }
 // Letra FIJA y legible en todas las fichas y partes (18px en

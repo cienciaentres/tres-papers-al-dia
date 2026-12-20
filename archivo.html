@@ -272,9 +272,8 @@ img,svg,canvas{max-width:100%}
   filter:drop-shadow(0 7px 10px rgba(90,64,30,.16));
   opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
 .card.open .nota-clip{opacity:1;visibility:visible;transition:opacity .3s ease}
-.nota-clip .clip{position:absolute;top:-14px;left:20px;width:18px;height:40px;border:3.5px solid #9A8B74;border-radius:10px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
-  box-shadow:inset 0 0 0 2px rgba(255,253,248,.9),1px 2px 3px rgba(90,64,30,.25)}
+.nota-clip .clip{position:absolute;top:-21px;left:18px;width:27px;height:58px;overflow:visible;
+  transform:rotate(-4deg);filter:drop-shadow(1px 2px 2px rgba(90,64,30,.28))}
 .nota-clip .doblez{position:absolute;right:0;bottom:0;width:24px;height:24px;
   background:linear-gradient(315deg,transparent 49%,#EFE0BE 50%,#FFF6DE 100%);
   border-left:1px solid #D8C49A;border-top:1px solid #D8C49A}
@@ -290,7 +289,7 @@ img,svg,canvas{max-width:100%}
 @media(max-width:640px){
   .nota-clip{top:18px;left:112px;right:16px;padding:12px 14px 14px 16px}
   .nota-clip .nota-dice{font-size:1.5rem}
-  .nota-clip .clip{top:-12px;left:16px;width:16px;height:34px}}
+  .nota-clip .clip{top:-18px;left:15px;width:23px;height:49px}}
 @media(orientation:landscape) and (max-height:540px) and (min-width:640px){
   .nota-clip{top:16px;left:102px;right:14px;padding:10px 12px 12px 14px}
   .nota-clip .nota-dice{font-size:1.35rem}}
@@ -325,7 +324,7 @@ img,svg,canvas{max-width:100%}
   </footer>
 </div>
 <script src="idioma.js?v=20261220en"></script>
-<script src="fichas.js?v=20261220clip"></script>
+<script src="fichas.js?v=20261220clipreal"></script>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(window.CIENCIA_LANG==="en"?"en-GB":"es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
