@@ -49,13 +49,16 @@ function fichaHTML(p,i,esc){
     <div class="window" aria-hidden="true">${partes}</div>
   </article>`;
 }
-// Letra un poco más pequeña hasta que el texto quepa en la ventanita
-// sin desplazar; si ni así cabe, queda scroll invisible y suave (CSS).
+// Letra un poco más pequeña hasta que el texto quepa en la ventanita,
+// pero nunca por debajo de un tamaño legible (17px en escritorio,
+// 16px en pantallas estrechas): si un texto largo no cabe ni así,
+// se desplaza dentro de la ventanita con scroll invisible (CSS),
+// en vez de encoger la letra hasta que no se lea.
 function ajustarTexto(win,part){
   const p=part.querySelector("p"); if(!p)return;
   p.style.fontSize="";
   let size=parseFloat(getComputedStyle(p).fontSize);
-  const min=12;
+  const min=Math.min(size,window.innerWidth<=920?16:17);
   while(win.scrollHeight>win.clientHeight+1&&size>min){
     size=Math.max(min,size-0.5);
     p.style.fontSize=size+"px";
