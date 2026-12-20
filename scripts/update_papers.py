@@ -249,6 +249,18 @@ def main():
     (DATA / "archive.json").write_text(
         json.dumps({"dates": dates}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
+    from xml.sax.saxutils import escape as _esc
+    _items = "".join(
+        f"<item><title>{_esc(c.get('title_es',''))}</title>"
+        f"<link>{_esc(c.get('url',''))}</link>"
+        f"<description>{_esc(c.get('summary_es') or c.get('descubierto',''))}</description>"
+        f"<guid>{_esc(c.get('url',''))}</guid></item>\n" for c in chosen)
+    (DATA / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0"><channel><title>Ciencia en tres</title>'
+        '<link>https://splash2030.github.io/tres-papers-al-dia/</link>'
+        '<description>Tres papers al día en español llano</description>\n'
+        + _items + "</channel></rss>\n", encoding="utf-8")
     print(f"Traducción: Google {tr.stats['google']}, "
           f"Argos {tr.stats['argos']}, "
           f"sin traducir {tr.stats['sin_traducir']}")
