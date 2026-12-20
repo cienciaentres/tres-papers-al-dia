@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suscribirse · Ciencia en tres</title>
 <meta name="description" content="Recibe las tres fichas de cada día por RSS.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
 :root{
   --bg:#F5EFE3;--card:#FFFCF4;--card-2:#FBF6EA;
@@ -21,8 +21,8 @@ a{color:var(--sage-dark)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 header{padding:28px 0 0}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.brand .dot{color:var(--sage)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{height:64px;width:auto;display:block}
 .top-link{font-size:.82rem;color:var(--muted);text-decoration:none}
 .top-link:hover{color:var(--sage-dark);text-decoration:underline;text-underline-offset:3px}
 main{max-width:760px;margin:0 auto;padding:64px 28px 80px}
@@ -42,7 +42,7 @@ button:hover{background:var(--sage-dark)}
 <div class="wrap">
   <header>
     <div class="topbar">
-      <a class="brand" href="./">Ciencia en tres<span class="dot">.</span></a>
+      <a class="brand" href="./"><span>Ciencia en</span><img src="logo.svg" alt="tres" width="202" height="224"></a>
       <a class="top-link" href="archivo.html">Días anteriores</a>
     </div>
   </header>
