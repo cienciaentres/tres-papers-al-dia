@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar traductor offline (gratis, sin clave)
-        run: pip install "ctranslate2>=4,<5" "sentencepiece>=0.2,<0.3"
+        run: pip install deep-translator "ctranslate2>=4,<5" "sentencepiece>=0.2,<0.3"
       - name: Cachear modelo de traducción
         uses: actions/cache@v4
         with:
