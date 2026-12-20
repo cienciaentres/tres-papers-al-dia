@@ -38,8 +38,9 @@ header{padding:16px 0 0}
 form.subscribe{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border-soft);border-radius:999px;padding:5px 5px 5px 16px}
 form.subscribe input{border:0;background:transparent;font:inherit;font-size:.88rem;color:var(--ink);outline:none;width:150px}
 form.subscribe input::placeholder{color:var(--faint)}
-form.subscribe button{border:0;cursor:pointer;background:#C81E1E;color:#FFFFFF;font:inherit;font-size:.88rem;font-weight:600;border-radius:999px;padding:9px 18px;transition:background .2s}
-form.subscribe button:hover{background:#A81616}
+/* Botón «Suscribirse» sello antiguo (nº 2 elegido por Bilma) */
+form.subscribe button{cursor:pointer;background:transparent;color:#C81E1E;font-family:"Caveat",cursive;font-size:1.45rem;font-weight:700;line-height:1;border:2px solid #C81E1E;outline:1px dashed rgba(200,30,30,.55);outline-offset:-6px;border-radius:8px;min-height:46px;padding:4px 18px;transform:rotate(-1.2deg);transition:transform .15s}
+form.subscribe button:hover{transform:rotate(-1.2deg) translateY(-1px)}
 .hero{text-align:center;padding:20px 16px 24px;max-width:820px;margin:0 auto}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.05rem,5vw,3rem);line-height:1.12;letter-spacing:-.02em;margin:0}
 .underline{position:relative;display:inline-block;padding-bottom:14px}
