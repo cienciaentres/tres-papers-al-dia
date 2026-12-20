@@ -113,5 +113,8 @@ async function load(path){
   }catch(e){}
 })();
 </script>
+<div id="navidad" hidden aria-hidden="true"><div class="luces"></div><span class="bola b1">🎄</span><span class="bola b2">⭐</span><span class="bola b3">🎄</span></div>
+<style>#navidad .luces{position:fixed;top:0;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#c0392b 0 14px,#f1c40f 14px 28px,#27ae60 28px 42px,#2980b9 42px 56px);opacity:.9;z-index:5}#navidad .bola{position:fixed;top:18px;font-size:22px;z-index:5}.b1{left:12px}.b2{left:50%;transform:translateX(-50%)}.b3{right:12px}</style>
+<script>(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();var navidad=(m===11)||(m===0&&day<=6);if(navidad)document.getElementById('navidad').hidden=false;})();</script>
 </body>
 </html>
