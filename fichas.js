@@ -25,7 +25,6 @@ function fichaHTML(p,i,esc){
     <div class="card-head">
       <button class="scientist" type="button" aria-label="Tocar al científico">${caras}</button>
       <div class="card-meta">
-        <div class="card-top"><span class="pill">${esc(p.area)}</span></div>
         <h2>${esc(p.title_es)}</h2>
         <p class="authors">${esc((p.authors||[]).join(", "))}</p>
       </div>
