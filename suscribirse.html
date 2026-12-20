@@ -29,8 +29,9 @@ header{padding:16px 0 0}
 .brand img{height:68px;width:auto;display:block;flex:none}
 .brand span{white-space:nowrap}
 @media(max-width:560px){.brand{gap:8px}.brand img{height:60px}.topbar{gap:12px}}
-.top-link{font-size:.82rem;color:var(--muted);text-decoration:none}
-.top-link:hover{color:var(--sage-dark);text-decoration:underline;text-underline-offset:3px}
+/* «Días anteriores» y «RSS» escritos a mano en rojo, sin botón */
+.top-link{display:inline-block;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;color:#C81E1E;text-decoration:none;white-space:nowrap;transform:rotate(-1.5deg)}
+.top-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 main{max-width:760px;margin:0 auto;padding:64px 28px 80px}
 .hero{text-align:center;margin-bottom:44px}
 .eyebrow{display:inline-block;background:var(--pill);color:var(--muted);border:1px solid var(--border-soft);border-radius:999px;padding:6px 16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}

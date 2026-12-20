@@ -32,8 +32,9 @@ header{padding:16px 0 0}
 .brand span{white-space:nowrap}
 @media(max-width:560px){.brand{gap:8px}.brand img{height:60px}.topbar{gap:12px}}
 .top-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.top-link{font-size:.82rem;color:var(--muted);text-decoration:none;white-space:nowrap}
-.top-link:hover{color:var(--sage-dark);text-decoration:underline;text-underline-offset:3px}
+/* «Días anteriores» y «RSS» escritos a mano en rojo, sin botón */
+.top-link{display:inline-block;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;color:#C81E1E;text-decoration:none;white-space:nowrap;transform:rotate(-1.5deg)}
+.top-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 form.subscribe{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border-soft);border-radius:999px;padding:5px 5px 5px 16px}
 form.subscribe input{border:0;background:transparent;font:inherit;font-size:.88rem;color:var(--ink);outline:none;width:150px}
 form.subscribe input::placeholder{color:var(--faint)}
