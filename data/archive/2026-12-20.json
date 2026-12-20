@@ -17,7 +17,12 @@
       "como_llegaron_ahi": "Estas observaciones apuntan a posibles deficiencias en la compatibilidad modelo y los desafíos en la aplicación de conceptos de resiliencia en los sistemas del mundo real.",
       "para_que_sirve": "Nuestros hallazgos tienen implicaciones directas para la detectabilidad y anticipación de un posible colapso AMOC de señales de alerta temprana observacionales o basadas en modelos.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.29312v1"
+      "source_url": "http://arxiv.org/abs/2612.29312v1",
+      "area_en": "Climate and atmosphere",
+      "title_en": "Coherence of AMOC resilience across a model hierarchy",
+      "que_han_descubierto_en": "The AMOC, the great Atlantic circulation, is key to the global climate, and its possible collapse would be one of the gravest events of climate change. Measuring its resilience —its ability to stay active when disturbed— matters greatly, scientifically and socially.",
+      "como_llegaron_ahi_en": "These observations point to possible shortcomings in model compatibility and to the challenges of applying resilience concepts to real-world systems.",
+      "para_que_sirve_en": "Our findings have direct implications for detecting and anticipating a possible AMOC collapse from observational or model-based early-warning signals."
     },
     {
       "area": "Galaxias",
@@ -33,7 +38,12 @@
       "como_llegaron_ahi": "Presentan un método nuevo para aislar qué fracción de esos elementos del disco de la Vía Láctea vino de la captura rápida de neutrones (proceso r), ajustando los patrones de las estrellas con un modelo de dos componentes.",
       "para_que_sirve": "El método es más fiable para los elementos más pesados de la captura de neutrones (Sm, Eu, Gd, Dy), dominados por el proceso r; los producidos sobre todo por otros procesos pueden necesitar un modelo más complejo.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.29290v1"
+      "source_url": "http://arxiv.org/abs/2612.29290v1",
+      "area_en": "Galaxies",
+      "title_en": "The Evolution of the r-Process Fraction in the Milky Way Disk",
+      "que_han_descubierto_en": "The heavy elements in stellar atmospheres, formed by neutron capture, tell how the Milky Way's chemical composition has evolved. It is still unclear how many enrichment events it took to produce the ones we observe today in its disk.",
+      "como_llegaron_ahi_en": "They present a new method to isolate what fraction of those elements in the Milky Way disk came from rapid neutron capture (the r-process), fitting stellar patterns with a two-component model.",
+      "para_que_sirve_en": "The method is more reliable for the heaviest neutron-capture elements (Sm, Eu, Gd, Dy), dominated by the r-process; those made mainly by other processes may need a more complex model."
     },
     {
       "area": "Moléculas de la vida",
@@ -50,7 +60,12 @@
       "como_llegaron_ahi": "Con Latent-X3, presentamos un modelo de IA de frontera que representa un paso significativo hacia el diseño de cero instantáneas de puntos de partida terapéuticos.",
       "para_que_sirve": "La precisión de Latent-X3 se vio en la unión selectiva en siete objetivos, tres estructuras experimentales que coinciden con los complejos diseñados a precisión atómica y un 100 % de éxito en 24 antígenos de referencia.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.28900v1"
+      "source_url": "http://arxiv.org/abs/2612.28900v1",
+      "area_en": "Molecules of life",
+      "title_en": "Latent-X3: Antibody Design for Frontier Therapeutic Challenges",
+      "que_han_descubierto_en": "Therapeutic antibodies must do more than bind strongly: modulate difficult targets, tell very similar ones apart and work in advanced formats such as bispecifics. Designing them by computer, from sequence alone, is a long-standing goal.",
+      "como_llegaron_ahi_en": "With Latent-X3, we present a frontier AI model that is a significant step towards zero-shot design of therapeutic starting points.",
+      "para_que_sirve_en": "Latent-X3's accuracy showed in selective binding across seven targets, three experimental structures matching the designed complexes at atomic precision, and 100% success on 24 reference antigens."
     }
   ]
 }

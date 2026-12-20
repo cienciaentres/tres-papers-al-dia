@@ -25,12 +25,12 @@ NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/ato
 
 # Áreas variadas y entendibles; rotan cada día para dar variedad.
 AREAS = [
-    ("astro-ph.EP", "Espacio y planetas"), ("q-bio.NC", "Cerebro y vida"),
-    ("physics.ao-ph", "Clima y atmósfera"), ("cs.AI", "Inteligencia artificial"),
-    ("cond-mat.mtrl-sci", "Materiales"), ("q-bio.PE", "Naturaleza y evolución"),
-    ("astro-ph.GA", "Galaxias"), ("physics.med-ph", "Salud y medicina"),
-    ("cs.RO", "Robótica"), ("physics.flu-dyn", "Física de cada día"),
-    ("q-bio.BM", "Moléculas de la vida"), ("eess.SP", "Señales y sonido"),
+    ("astro-ph.EP", "Espacio y planetas", "Space and planets"), ("q-bio.NC", "Cerebro y vida", "Brain and life"),
+    ("physics.ao-ph", "Clima y atmósfera", "Climate and atmosphere"), ("cs.AI", "Inteligencia artificial", "Artificial intelligence"),
+    ("cond-mat.mtrl-sci", "Materiales", "Materials"), ("q-bio.PE", "Naturaleza y evolución", "Nature and evolution"),
+    ("astro-ph.GA", "Galaxias", "Galaxies"), ("physics.med-ph", "Salud y medicina", "Health and medicine"),
+    ("cs.RO", "Robótica", "Robotics"), ("physics.flu-dyn", "Física de cada día", "Everyday physics"),
+    ("q-bio.BM", "Moléculas de la vida", "Molecules of life"), ("eess.SP", "Señales y sonido", "Signals and sound"),
 ]
 
 # --- Traducción: Google primero, Argos offline de respaldo ---
@@ -220,7 +220,7 @@ def acortar(text, limite=MAX_PARTE):
     i = corte.rfind(" ")
     return (corte[:i] if i > 0 else corte).rstrip(" ,;:") + "…"
 
-def build_card(paper, area_label, tr):
+def build_card(paper, area_label, tr, area_en=""):
     s = sentences(paper["summary"])
     if len(s) < 3:
         s = s + [paper["summary"]]
@@ -231,6 +231,8 @@ def build_card(paper, area_label, tr):
                    for w in USE_WORDS)), s[-1])
     return {
         "area": area_label,
+        "area_en": area_en,
+        "title_en": paper["title"],
         "title_es": tr.es(paper["title"]),
         "title_original": paper["title"],
         "authors": paper["authors"],
@@ -238,6 +240,11 @@ def build_card(paper, area_label, tr):
         "que_han_descubierto": acortar(tr.es(discovered)),
         "como_llegaron_ahi": acortar(tr.es(method)),
         "para_que_sirve": acortar(tr.es(useful)),
+        # Inglés llano: el paper ya viene en inglés, solo se
+        # limpia y se acorta al mismo límite que el español.
+        "que_han_descubierto_en": acortar(clean(discovered)),
+        "como_llegaron_ahi_en": acortar(clean(method)),
+        "para_que_sirve_en": acortar(clean(useful)),
         "source_name": "arXiv",
         "source_url": paper["url"],
     }
@@ -249,7 +256,7 @@ def main():
     # Tres áreas distintas según el día; si una falla, se prueba la siguiente.
     order = [AREAS[(seed + i * 4) % len(AREAS)] for i in range(len(AREAS))]
     tr = Translator()
-    for cat, label in order:
+    for cat, label, label_en in order:
         if len(chosen) >= 3:
             break
         try:
@@ -260,7 +267,7 @@ def main():
         for p in papers:
             if p["url"] not in used_urls:
                 used_urls.add(p["url"])
-                chosen.append(build_card(p, label, tr))
+                chosen.append(build_card(p, label, tr, label_en))
                 break
     if len(chosen) < 3:
         print(f"ERROR: solo {len(chosen)} papers; no se toca nada.",
@@ -293,6 +300,17 @@ def main():
         '<link>https://cienciaentres.github.io/tres-papers-al-dia/</link>'
         '<description>Tres papers al día en español llano</description>\n'
         + _items + "</channel></rss>\n", encoding="utf-8")
+    _items_en = "".join(
+        f"<item><title>{_esc(c.get('title_en',''))}</title>"
+        f"<link>{_esc(c.get('source_url',''))}</link>"
+        f"<description>{_esc(c.get('que_han_descubierto_en',''))}</description>"
+        f"<guid>{_esc(c.get('source_url',''))}</guid></item>\n" for c in chosen)
+    (DATA / "feed-en.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0"><channel><title>Science in Three</title>'
+        '<link>https://cienciaentres.github.io/tres-papers-al-dia/</link>'
+        '<description>Three discoveries every morning, in plain English</description>\n'
+        + _items_en + "</channel></rss>\n", encoding="utf-8")
     print(f"Traducción: Google {tr.stats['google']}, "
           f"Argos {tr.stats['argos']}, "
           f"sin traducir {tr.stats['sin_traducir']}")

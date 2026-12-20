@@ -3,15 +3,23 @@
 // cada toque cambia cara y nivel del matraz.
 // La información sale en una ventanita que crece desde el matraz como una
 // burbuja y tapa píldora y enunciado; una parte cada vez, la página no crece.
+const EN=window.CIENCIA_LANG==="en";
 const CIENTIFICOS=[
- {id:"chico",nombre:"Científico anime de gafas y pelo loco"},
- {id:"mujer",nombre:"Científica anime de gafas y coleta"},
- {id:"sabio",nombre:"Científico sabio de pelo blanco alborotado"}];
-const PARTES=[
+ {id:"chico",nombre:EN?"Anime scientist with glasses and wild hair":"Científico anime de gafas y pelo loco"},
+ {id:"mujer",nombre:EN?"Anime scientist with glasses and a ponytail":"Científica anime de gafas y coleta"},
+ {id:"sabio",nombre:EN?"Wise scientist with wild white hair":"Científico sabio de pelo blanco alborotado"}];
+const PARTES=EN?[
+ ["What they discovered","que_han_descubierto_en"],
+ ["How they got there","como_llegaron_ahi_en"],
+ ["What it is for","para_que_sirve_en"]]:[
  ["Qué han descubierto","que_han_descubierto"],
  ["Cómo llegaron ahí","como_llegaron_ahi"],
  ["Para qué sirve","para_que_sirve"]];
-const ESTADOS=["con el matraz vacío, esperando",
+const ESTADOS=EN?["with an empty flask, waiting",
+ "calm, with a nearly empty flask and a red 1",
+ "curious, with a half-full flask and a red 2",
+ "amazed, with a flask full of bubbles and a red 3"]:
+ ["con el matraz vacío, esperando",
  "tranquilo, con el matraz casi vacío y un 1 rojo",
  "curioso, con el matraz medio lleno y un 2 rojo",
  "asombrado, con el matraz lleno de burbujas y un 3 rojo"];
@@ -26,7 +34,7 @@ function selloSVG(i){
   </defs><g filter="url(#rough-${i})" mask="url(#wear-${i})" opacity="0.85">
     <circle cx="100" cy="100" r="88" fill="none" stroke="#C81E1E" stroke-width="8" stroke-dasharray="70 18 130 26 90 14"/>
     <circle cx="100" cy="100" r="63" fill="none" stroke="#C81E1E" stroke-width="3.5"/>
-    <text font-family="Georgia,serif" font-weight="bold" font-size="16.5" letter-spacing="4" fill="#C81E1E"><textPath href="#arc-${i}" startOffset="2%">CIENCIA EN TRES · CIENCIA EN TRES ·</textPath></text>
+    <text font-family="Georgia,serif" font-weight="bold" font-size="16.5" letter-spacing="4" fill="#C81E1E"><textPath href="#arc-${i}" startOffset="2%">${EN?"SCIENCE IN THREE · SCIENCE IN THREE ·":"CIENCIA EN TRES · CIENCIA EN TRES ·"}</textPath></text>
     <text x="100" y="128" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="72" fill="#C81E1E">3</text>
   </g></svg>`;
 }
@@ -35,15 +43,15 @@ function fichaHTML(p,i,esc){
   const caras=[0,1,2,3].map(n=>
     `<img class="face${n===0?" on":""}" src="cientifico-${c.id}-${n}.svg" alt="${c.nombre}, ${ESTADOS[n]}" aria-hidden="${n!==0}">`).join("");
   const partes=PARTES.map(([titulo,campo],j)=>
-    `<section class="part p${j}" aria-hidden="true"><div class="label">${titulo}</div><p>${esc(p[campo])}</p></section>`).join("");
+    `<section class="part p${j}" aria-hidden="true"><div class="label">${titulo}</div><p>${esc(p[campo]||p[campo.replace(/_en$/,"")])}</p></section>`).join("");
   return `<article class="card card-${c.id}">
     <span class="stamp" aria-hidden="true">${selloSVG(i)}</span>
     <div class="card-head">
-      <button class="scientist" type="button" aria-label="Tocar al científico">${caras}</button>
+      <button class="scientist" type="button" aria-label="${EN?"Tap the scientist":"Tocar al científico"}">${caras}</button>
       <div class="card-meta">
-        <h2>${esc(p.title_es)}</h2>
+        <h2>${esc(EN?(p.title_en||p.title_original):p.title_es)}</h2>
         <p class="authors">${esc((p.authors||[]).join(", "))}</p>
-        <p class="source"><a href="${esc(p.source_url)}" target="_blank" rel="noopener">Fuente: ${esc(p.source_name)} ↗</a></p>
+        <p class="source"><a href="${esc(p.source_url)}" target="_blank" rel="noopener">${EN?"Source":"Fuente"}: ${esc(p.source_name)} ↗</a></p>
       </div>
     </div>
     <div class="window" aria-hidden="true">${partes}</div>
