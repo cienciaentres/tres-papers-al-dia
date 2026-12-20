@@ -3,6 +3,9 @@ key=os.environ.get("BUTTONDOWN_API_KEY","").strip()
 if not key:
     print("Sin clave, no se envía"); raise SystemExit(0)
 data=json.loads(pathlib.Path("data/today.json").read_text(encoding="utf-8"))
+sent=pathlib.Path("data/last_sent.txt")
+if sent.exists() and sent.read_text().strip()==data["date"]:
+    print("Ya enviada hoy"); raise SystemExit(0)
 lines=[f"# Ciencia en tres · {data['date']}\n"]
 for p in data["papers"]:
     lines.append(f"## {p.get('title_es','')}\n")
@@ -13,4 +16,5 @@ lines.append("\nMás en https://splash2030.github.io/tres-papers-al-dia/")
 payload=json.dumps({"subject":f"Ciencia en tres · {data['date']}","body":"\n".join(lines),"status":"about_to_send"}).encode()
 req=urllib.request.Request("https://api.buttondown.com/v1/emails",data=payload,headers={"Authorization":f"Token {key}","Content-Type":"application/json"},method="POST")
 with urllib.request.urlopen(req,timeout=30) as r:
+    sent.write_text(data["date"])
     print("Newsletter enviada",r.status)
