@@ -41,20 +41,24 @@ header{padding:16px 0 0}
    el líquido rojo avanza y «Suscribirse» se mueve; si el correo vale, se
    activa con un saltito. */
 form.subscribe{display:flex;gap:12px;align-items:center}
-.termometro{position:relative;display:block;width:238px;flex:none}
-.termometro input{border:1.5px solid #9DB4B8;background:rgba(205,226,232,.35);border-radius:14px;
-  padding:9px 14px;min-height:44px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;width:100%;
+.termometro{position:relative;display:block;width:200px;flex:none}
+.termometro input{border:0;background:transparent;border-radius:0;
+  padding:6px 2px 2px;min-height:36px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;width:100%;
   transition:border-color .2s ease,box-shadow .2s ease}
 .termometro input::placeholder{color:var(--faint)}
-.termometro input:focus{border-color:#C81E1E;box-shadow:0 0 0 3px rgba(200,30,30,.14)}
-form.subscribe.valido .termometro input{border-color:var(--sage);box-shadow:0 0 0 3px rgba(124,139,111,.20)}
-.termometro svg{display:block;width:100%;height:auto;overflow:visible;margin-top:2px}
+.termometro input:focus{box-shadow:none}
+form.subscribe.valido .termometro input{box-shadow:none}
+.termometro svg{display:block;width:100%;height:22px;overflow:visible;margin-top:0}
 .termometro .columna-liquido{transition:width .55s cubic-bezier(.34,1.2,.5,1)}
 .termometro .punta-liquido{transition:cx .55s cubic-bezier(.34,1.2,.5,1),opacity .3s ease}
 /* Botón «Suscribirse» sello antiguo (nº 2 elegido por Bilma) */
 form.subscribe button{cursor:pointer;background:transparent;color:#C81E1E;font-family:"Caveat",cursive;font-size:1.3rem;font-weight:700;line-height:1;border:2px solid #C81E1E;outline:1px dashed rgba(200,30,30,.55);outline-offset:-6px;border-radius:8px;min-height:42px;padding:3px 14px;flex:none;
-  transform:rotate(-1.2deg);opacity:.55;filter:saturate(.6);
+  position:relative;overflow:hidden;isolation:isolate;transform:rotate(-1.2deg);opacity:1;filter:none;
   transition:transform .35s cubic-bezier(.34,1.4,.5,1),opacity .3s ease,filter .3s ease,box-shadow .3s ease}
+form.subscribe button::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;z-index:-1;
+  background:linear-gradient(180deg,#F0564A,#C81E1E);transition:height .7s cubic-bezier(.34,1.1,.5,1)}
+form.subscribe.enviando button{color:#fff}
+form.subscribe.enviando button::before{height:100%}
 form.subscribe.escribiendo button{animation:suscribirse-meneo .45s ease-in-out infinite alternate}
 @keyframes suscribirse-meneo{from{transform:rotate(-2.4deg) translateY(0)}to{transform:rotate(.4deg) translateY(-2px)}}
 form.subscribe.valido button{opacity:1;filter:none;transform:rotate(-1.2deg) scale(1.06);
@@ -210,8 +214,8 @@ img,svg,canvas{max-width:100%}
 @media(max-width:920px){
   header{padding-top:12px}
   .top-right{width:100%;gap:10px 14px}
-  form.subscribe{flex:1 1 340px;max-width:460px}
-  .termometro{flex:1 1 auto;width:auto;min-width:0;max-width:320px}form.subscribe input{font-size:16px;min-height:40px}
+  form.subscribe{flex:1 1 300px;max-width:400px}
+  .termometro{flex:1 1 auto;width:auto;min-width:0;max-width:230px}form.subscribe input{font-size:16px;min-height:40px}
   form.subscribe button{min-height:44px;flex:none}
 }
 @media(max-width:640px){
@@ -254,7 +258,7 @@ img,svg,canvas{max-width:100%}
 @media(orientation:landscape) and (max-height:540px) and (min-width:640px){
   .topbar{flex-wrap:nowrap;justify-content:space-between}
   .top-right{width:auto;flex-wrap:nowrap}
-  form.subscribe{flex:none}.termometro{width:190px;flex:none}
+  form.subscribe{flex:none}.termometro{width:170px;flex:none}
   .brand{font-size:2.2rem}.brand img{height:48px}
   .hero{padding:4px 8px 8px}h1{font-size:1.7rem}
   .cards{grid-template-columns:repeat(3,1fr);max-width:none;gap:12px}
@@ -314,7 +318,7 @@ img,svg,canvas{max-width:100%}
       <a class="brand" href="./"><span data-es-html="Ciencia <span class=en>en</span>" data-en-html="Science <span class=en>in</span>">Ciencia <span class="en">en</span></span><img src="logo.svg" alt="tres" width="202" height="224"></a>
       <div class="top-right">
         <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/shock" method="post" target="_blank">
-          <span class="termometro"><input type="email" name="email" placeholder="" required aria-label="Tu correo" data-es-aria="Tu correo" data-en-aria="Your email"><svg viewBox="0 0 320 72" aria-hidden="true"><defs><linearGradient id="liqVidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0564A"/><stop offset="100%" stop-color="#C81E1E"/></linearGradient><radialGradient id="bulboVidrio" cx="38%" cy="32%" r="82%"><stop offset="0%" stop-color="#F0564A"/><stop offset="100%" stop-color="#C81E1E"/></radialGradient></defs><ellipse cx="168" cy="64" rx="140" ry="4.5" fill="#E7DCC2"/><text x="56.0" y="14" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="600" fill="#55624C">0</text><text x="115.5" y="14" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="600" fill="#55624C">25</text><text x="175.0" y="14" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="600" fill="#55624C">50</text><text x="234.5" y="14" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="600" fill="#55624C">75</text><text x="294.0" y="14" text-anchor="middle" font-family="Archivo,sans-serif" font-size="10" font-weight="600" fill="#55624C">100</text><line x1="56.0" x2="56.0" y1="25" y2="18" stroke="#7C8B6F" stroke-width="1.8" stroke-linecap="round"/><line x1="67.9" x2="67.9" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="79.8" x2="79.8" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="91.7" x2="91.7" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="103.6" x2="103.6" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="115.5" x2="115.5" y1="25" y2="18" stroke="#7C8B6F" stroke-width="1.8" stroke-linecap="round"/><line x1="127.4" x2="127.4" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="139.3" x2="139.3" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="151.2" x2="151.2" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="163.1" x2="163.1" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="175.0" x2="175.0" y1="25" y2="18" stroke="#7C8B6F" stroke-width="1.8" stroke-linecap="round"/><line x1="186.9" x2="186.9" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="198.8" x2="198.8" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="210.7" x2="210.7" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="222.6" x2="222.6" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="234.5" x2="234.5" y1="25" y2="18" stroke="#7C8B6F" stroke-width="1.8" stroke-linecap="round"/><line x1="246.4" x2="246.4" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="258.3" x2="258.3" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="270.2" x2="270.2" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="282.1" x2="282.1" y1="25" y2="21" stroke="#7C8B6F" stroke-width="1" stroke-linecap="round"/><line x1="294.0" x2="294.0" y1="25" y2="18" stroke="#7C8B6F" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="38" r="20" fill="rgba(190,214,222,.30)" stroke="#9DB4B8" stroke-width="2"/><rect x="30" y="26.5" width="272" height="23" rx="11.5" fill="rgba(205,226,232,.28)" stroke="#9DB4B8" stroke-width="2"/><rect class="columna-liquido" x="34" y="33.5" width="0" height="9" rx="4.5" fill="url(#liqVidrio)"/><circle class="punta-liquido" cx="34" cy="38" r="4.5" fill="#C81E1E" opacity="0"/><circle cx="30" cy="38" r="16" fill="url(#bulboVidrio)"/><ellipse cx="24.2" cy="31.6" rx="4.8" ry="2.7" fill="#fff" opacity=".55" transform="rotate(-28 30 38)"/><rect x="52" y="30.5" width="190" height="3" rx="1.5" fill="#fff" opacity=".6"/><circle cx="24" cy="44" r="2.4" fill="#fff" opacity=".8"/><circle cx="35" cy="33" r="1.7" fill="#fff" opacity=".7"/><text x="306" y="20" font-family="Georgia,serif" font-size="12" font-style="italic" fill="#7C8B6F">°C</text></svg></span>
+          <span class="termometro"><input type="email" name="email" placeholder="" required aria-label="Tu correo" data-es-aria="Tu correo" data-en-aria="Your email"><svg viewBox="0 0 260 28" aria-hidden="true"><defs><linearGradient id="liqVidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F0564A"/><stop offset="100%" stop-color="#C81E1E"/></linearGradient><radialGradient id="bulboVidrio" cx="38%" cy="32%" r="82%"><stop offset="0%" stop-color="#F0564A"/><stop offset="100%" stop-color="#C81E1E"/></radialGradient></defs><line x1="34" x2="34" y1="9" y2="5" stroke="#7C8B6F" stroke-width="1.4" stroke-linecap="round"/><line x1="60" x2="60" y1="9" y2="7" stroke="#7C8B6F" stroke-width="0.9" stroke-linecap="round"/><line x1="86" x2="86" y1="9" y2="5" stroke="#7C8B6F" stroke-width="1.4" stroke-linecap="round"/><line x1="112" x2="112" y1="9" y2="7" stroke="#7C8B6F" stroke-width="0.9" stroke-linecap="round"/><line x1="138" x2="138" y1="9" y2="5" stroke="#7C8B6F" stroke-width="1.4" stroke-linecap="round"/><line x1="164" x2="164" y1="9" y2="7" stroke="#7C8B6F" stroke-width="0.9" stroke-linecap="round"/><line x1="190" x2="190" y1="9" y2="5" stroke="#7C8B6F" stroke-width="1.4" stroke-linecap="round"/><line x1="216" x2="216" y1="9" y2="7" stroke="#7C8B6F" stroke-width="0.9" stroke-linecap="round"/><line x1="242" x2="242" y1="9" y2="5" stroke="#7C8B6F" stroke-width="1.4" stroke-linecap="round"/><circle cx="14" cy="16" r="10" fill="rgba(190,214,222,.30)" stroke="#9DB4B8" stroke-width="1.6"/><rect x="14" y="11.5" width="232" height="9" rx="4.5" fill="rgba(205,226,232,.28)" stroke="#9DB4B8" stroke-width="1.6"/><rect class="columna-liquido" x="18" y="14" width="0" height="4" rx="2" fill="url(#liqVidrio)"/><circle class="punta-liquido" cx="18" cy="16" r="2" fill="#C81E1E" opacity="0"/><circle cx="14" cy="16" r="7" fill="url(#bulboVidrio)"/><ellipse cx="11.5" cy="13.2" rx="2.4" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-28 14 16)"/><rect x="30" y="13" width="150" height="1.6" rx=".8" fill="#fff" opacity=".6"/></svg></span>
           <button type="submit" data-es="Suscribirse" data-en="Subscribe">Suscribirse</button>
         </form>
         <a class="top-link rss-link" href="suscribirse.html">RSS</a>
@@ -415,14 +419,18 @@ document.querySelectorAll("form.subscribe").forEach(function(form){
     return{nivel:Math.min(nivel,.92),valido:false};
   }
   function llenar(){
-    var r=analizar(inp.value),ancho=(294-34)*r.nivel;
+    var r=analizar(inp.value),ancho=(242-18)*r.nivel;
     columna.style.width=ancho.toFixed(1)+"px";
-    punta.style.cx=(34+ancho).toFixed(1)+"px";
+    punta.style.cx=(18+ancho).toFixed(1)+"px";
     punta.setAttribute("opacity",r.nivel>.02?"1":"0");
     form.classList.toggle("valido",r.valido);
     form.classList.toggle("escribiendo",!!inp.value.trim()&&!r.valido);
   }
-  inp.addEventListener("input",llenar);
+  form.addEventListener("submit",function(){
+    form.classList.add("enviando");
+    columna.style.width="224px";punta.style.cx="242px";punta.setAttribute("opacity","1");
+  });
+  inp.addEventListener("input",function(){form.classList.remove("enviando");llenar();});
   inp.addEventListener("change",llenar);
   llenar();
 });
