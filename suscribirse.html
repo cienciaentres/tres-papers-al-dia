@@ -55,6 +55,51 @@ button:hover{transform:rotate(-1.2deg) translateY(-1px)}
 .volver{margin:26px 0 0}
 .volver a{display:inline-block;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;color:var(--ink);text-decoration:none;transform:rotate(-1.5deg)}
 .volver a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* Responsive: móvil, tablet y escritorio (también apaisado) */
+html,body{overflow-x:clip}
+img,svg,canvas{max-width:100%}
+.wrap{padding-left:clamp(14px,4vw,28px);padding-right:clamp(14px,4vw,28px)}
+.top-link{padding:8px 2px}
+.lang-toggle{min-width:44px;min-height:48px}
+@media(min-width:1600px){.wrap{max-width:1280px}}
+@media(max-width:1100px){.topbar{justify-content:center}.top-right{justify-content:center}}
+@media(max-width:920px){
+  header{padding-top:12px}
+  .top-right{width:100%;gap:10px 14px}
+  form.subscribe{flex:1 1 340px;max-width:460px}
+  form.subscribe input{flex:1 1 auto;width:auto;min-width:0;font-size:16px;min-height:48px}
+  form.subscribe button{min-height:48px;flex:none}
+}
+@media(max-width:640px){
+  .brand{font-size:clamp(2.15rem,11vw,2.7rem);gap:6px}
+  .brand img{height:54px}
+  .topbar{gap:8px}
+  .top-right{gap:4px 14px}
+  form.subscribe{flex:1 1 100%;max-width:none;gap:8px}
+  form.subscribe button{font-size:1.35rem;padding:4px 14px}
+  .top-link{font-size:1.5rem}
+  .hero{padding:12px 4px 14px}
+  footer{padding:36px 16px 44px}
+}
+@media(max-width:380px){
+  .brand{font-size:2rem}.brand img{height:46px}
+  form.subscribe button{font-size:1.25rem;padding:4px 10px}
+  .top-link{font-size:1.4rem}
+}
+
+main{padding-left:clamp(16px,5vw,28px);padding-right:clamp(16px,5vw,28px)}
+@media(max-width:920px){main{padding-top:44px}}
+@media(max-width:640px){
+  main{padding-top:34px;padding-bottom:52px}
+  .hero{margin-bottom:30px}
+  h1{font-size:clamp(2.55rem,13vw,3.4rem)}
+  .sub{font-size:clamp(1.5rem,7.5vw,1.9rem)}
+  .card{padding:28px 20px 24px;border-radius:24px}
+  code{padding:14px;font-size:.82rem}
+  button{min-height:52px;max-width:100%}
+  .volver a{padding:8px 2px}
+}
 </style>
 </head>
 <body>
