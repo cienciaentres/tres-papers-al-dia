@@ -133,7 +133,7 @@ if(!((m===11)||(m===0&&day<=6)))return;
 document.getElementById('guirnalda').hidden=false;
 var c=document.getElementById('nieve');c.hidden=false;var x=c.getContext('2d');
 function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
-var f=[];for(var i=0;i<90;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.4,s:.4+Math.random()*.9,p:Math.random()*6.28});
+var f=[];for(var i=0;i<260;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.4+Math.random()*3.2,s:.7+Math.random()*1.4,p:Math.random()*6.28});
 (function loop(t){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
 f.forEach(function(o){o.y+=o.s;o.x+=Math.sin(t/900+o.p)*.35;if(o.y>c.height){o.y=-4;o.x=Math.random()*c.width}
 x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill()});requestAnimationFrame(loop)})(0);})();</script>
