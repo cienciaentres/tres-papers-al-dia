@@ -188,6 +188,38 @@ USE_WORDS = ("may", "could", "potential", "application", "implication",
              "future", "enable", "important for", "suggest", "highlight",
              "open", "provide", "useful", "advance")
 
+# La ventanita tiene letra fija (18px) y un hueco fijo: cada parte
+# debe caber sin encoger la letra ni desplazar. A ese tamaño entran
+# unas 8 líneas de ~34 caracteres, así que cada parte se limita a
+# 275 caracteres, recortando por frases completas (y si una sola
+# frase se pasa, por la última coma o punto y coma que quepa).
+MAX_PARTE = 275
+
+def acortar(text, limite=MAX_PARTE):
+    text = " ".join((text or "").split())
+    if len(text) <= limite:
+        return text
+    frases = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+    out = ""
+    for f in frases:
+        cand = f"{out} {f}".strip()
+        if len(cand) <= limite:
+            out = cand
+        else:
+            break
+    if out:
+        return out
+    # Una sola frase demasiado larga: cortar por la última pausa
+    # (coma, punto y coma, dos puntos o raya) que quepa, sin romper
+    # palabras; si no hay pausa útil, por palabra con puntos suspensivos.
+    corte = text[:limite]
+    for sep in ("; ", ", ", ": ", " — ", " – "):
+        i = corte.rfind(sep)
+        if i >= limite * 0.55:
+            return corte[:i].rstrip(" ,;:—–") + "."
+    i = corte.rfind(" ")
+    return (corte[:i] if i > 0 else corte).rstrip(" ,;:") + "…"
+
 def build_card(paper, area_label, tr):
     s = sentences(paper["summary"])
     if len(s) < 3:
@@ -203,9 +235,9 @@ def build_card(paper, area_label, tr):
         "title_original": paper["title"],
         "authors": paper["authors"],
         "published": paper["published"],
-        "que_han_descubierto": tr.es(discovered),
-        "como_llegaron_ahi": tr.es(method),
-        "para_que_sirve": tr.es(useful),
+        "que_han_descubierto": acortar(tr.es(discovered)),
+        "como_llegaron_ahi": acortar(tr.es(method)),
+        "para_que_sirve": acortar(tr.es(useful)),
         "source_name": "arXiv",
         "source_url": paper["url"],
     }

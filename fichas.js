@@ -49,21 +49,11 @@ function fichaHTML(p,i,esc){
     <div class="window" aria-hidden="true">${partes}</div>
   </article>`;
 }
-// Letra un poco más pequeña hasta que el texto quepa en la ventanita,
-// pero nunca por debajo de un tamaño legible (17px en escritorio,
-// 16px en pantallas estrechas): si un texto largo no cabe ni así,
-// se desplaza dentro de la ventanita con scroll invisible (CSS),
-// en vez de encoger la letra hasta que no se lea.
-function ajustarTexto(win,part){
-  const p=part.querySelector("p"); if(!p)return;
-  p.style.fontSize="";
-  let size=parseFloat(getComputedStyle(p).fontSize);
-  const min=Math.min(size,window.innerWidth<=920?16:17);
-  while(win.scrollHeight>win.clientHeight+1&&size>min){
-    size=Math.max(min,size-0.5);
-    p.style.fontSize=size+"px";
-  }
-}
+// Letra FIJA y legible en todas las fichas y partes (18px en
+// escritorio, 16-17px en móvil, definido en el CSS): no cambia
+// según lo largo del texto. Los textos se generan cortos para
+// caber en el hueco; si aun así uno se pasa, se desplaza dentro
+// de la ventanita con scroll invisible (CSS), sin encoger la letra.
 function activarFichas(raiz){
   raiz.querySelectorAll(".card").forEach(card=>{
     const btn=card.querySelector(".scientist");
@@ -88,7 +78,6 @@ function activarFichas(raiz){
       card.classList.toggle("open",step>0);
       win.setAttribute("aria-hidden",step>0?"false":"true");
       win.scrollTop=0;
-      if(step>0)requestAnimationFrame(()=>ajustarTexto(win,parts[step-1]));
     };
     btn.addEventListener("click",avanzar);
     win.addEventListener("click",avanzar);
