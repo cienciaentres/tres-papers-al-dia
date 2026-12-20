@@ -1,5 +1,6 @@
-// Fichas interactivas: empieza con el matraz vacío y tocar pasa 1→2→3
-// y al revés 2→1→vacío; cada toque cambia cara y nivel del matraz.
+// Fichas interactivas: empieza con el matraz vacío (enunciado) y tocar
+// pasa 1→2→3 y de ahí vuelve al inicial, en bucle hacia adelante;
+// cada toque cambia cara y nivel del matraz.
 // La información sale en una ventanita que crece desde el matraz como una
 // burbuja y tapa píldora y enunciado; una parte cada vez, la página no crece.
 const CIENTIFICOS=[
@@ -59,11 +60,10 @@ function activarFichas(raiz){
     const win=card.querySelector(".window");
     const faces=[...btn.querySelectorAll(".face")];
     const parts=[...card.querySelectorAll(".part")];
-    let step=0,dir=1;
+    let step=0;
     const avanzar=()=>{
-      if(dir>0&&step===3)dir=-1;
-      else if(dir<0&&step===0)dir=1;
-      step+=dir;
+      // Bucle hacia adelante: inicial→1→2→3→inicial, nunca hacia atrás.
+      step=(step+1)%4;
       faces.forEach((f,j)=>{
         const on=j===step;
         f.classList.toggle("on",on);
