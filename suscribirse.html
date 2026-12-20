@@ -20,4 +20,28 @@ copia esta dirección y pégala en tu lector de noticias favorito
 <code id="url">https://cienciaentres.github.io/tres-papers-al-dia/data/feed.xml</code>
 <button onclick="navigator.clipboard.writeText(document.getElementById('url').textContent);this.textContent='¡Copiado!'">Copiar dirección</button>
 <p><a href="./">← Volver a Ciencia en tres</a></p>
-</div></main></body></html>
+</div></main><canvas id="nieve" hidden aria-hidden="true"></canvas><div id="guirnalda" hidden aria-hidden="true"></div>
+<style>
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:4}
+#guirnalda{position:fixed;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:5;background:
+ radial-gradient(circle at 2% 12px,#e74c3c 5px,transparent 6px),radial-gradient(circle at 8% 18px,#f5b041 5px,transparent 6px),
+ radial-gradient(circle at 14% 10px,#27ae60 5px,transparent 6px),radial-gradient(circle at 20% 17px,#f7dc6f 5px,transparent 6px),
+ radial-gradient(circle at 26% 11px,#e74c3c 5px,transparent 6px),radial-gradient(circle at 32% 18px,#f5b041 5px,transparent 6px),
+ radial-gradient(circle at 38% 10px,#27ae60 5px,transparent 6px),radial-gradient(circle at 44% 17px,#f7dc6f 5px,transparent 6px),
+ radial-gradient(circle at 50% 11px,#e74c3c 5px,transparent 6px),radial-gradient(circle at 56% 18px,#f5b041 5px,transparent 6px),
+ radial-gradient(circle at 62% 10px,#27ae60 5px,transparent 6px),radial-gradient(circle at 68% 17px,#f7dc6f 5px,transparent 6px),
+ radial-gradient(circle at 74% 11px,#e74c3c 5px,transparent 6px),radial-gradient(circle at 80% 18px,#f5b041 5px,transparent 6px),
+ radial-gradient(circle at 86% 10px,#27ae60 5px,transparent 6px),radial-gradient(circle at 92% 17px,#f7dc6f 5px,transparent 6px),
+ radial-gradient(circle at 98% 11px,#e74c3c 5px,transparent 6px);
+ filter:drop-shadow(0 0 6px rgba(245,176,65,.8))}
+</style>
+<script>(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();
+if(!((m===11)||(m===0&&day<=6)))return;
+document.getElementById('guirnalda').hidden=false;
+var c=document.getElementById('nieve');c.hidden=false;var x=c.getContext('2d');
+function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);
+var f=[];for(var i=0;i<260;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.4+Math.random()*3.2,s:.7+Math.random()*1.4,p:Math.random()*6.28});
+(function loop(t){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
+f.forEach(function(o){o.y+=o.s;o.x+=Math.sin(t/900+o.p)*.35;if(o.y>c.height){o.y=-4;o.x=Math.random()*c.width}
+x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill()});requestAnimationFrame(loop)})(0);})();</script>
+</body></html>
