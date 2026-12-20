@@ -2,15 +2,18 @@
 """Genera las tres tarjetas científicas del día desde arXiv (sin clave).
 
 - Elige 3 papers recientes de áreas distintas (rotando por fecha).
-- Traduce título y resumen al español con Argos Translate offline
-  (ctranslate2 + sentencepiece, gratuito y sin clave; si la traducción
-  falla, deja el inglés como respaldo y nunca se detiene).
+- Traduce título y resumen al español intentando primero Google
+  Translate (deep-translator, sin clave; son solo 3 papers al día) y,
+  si Google falla o bloquea por exceso de peticiones, cae a Argos
+  Translate offline (ctranslate2 + sentencepiece, gratuito y sin
+  clave). Si todo falla, deja el inglés como respaldo y nunca se
+  detiene.
 - Escribe data/today.json, data/archive/<fecha>.json y data/archive.json.
 Los textos de los desplegables se construyen desde el resumen oficial
 del paper: qué han descubierto (inicio), cómo llegaron ahí (método) y
 para qué sirve (cierre/aplicaciones), en español llano.
 """
-import json, os, re, sys, urllib.parse, urllib.request, zipfile
+import json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -30,7 +33,8 @@ AREAS = [
     ("q-bio.BM", "Moléculas de la vida"), ("eess.SP", "Señales y sonido"),
 ]
 
-# --- Traducción offline (mismo enfoque probado en tu-guia-ia) ---
+# --- Traducción: Google primero, Argos offline de respaldo ---
+# (mismo enfoque offline probado en tu-guia-ia)
 ARGOS_MODEL_URL = "https://argos-net.com/v1/translate-en_es-1_0.argosmodel"
 MODEL_DIR = Path(os.environ.get(
     "ARGOS_MODEL_DIR",
@@ -38,7 +42,22 @@ MODEL_DIR = Path(os.environ.get(
 
 class Translator:
     def __init__(self):
-        self.ok = False
+        self.ok = False          # Argos listo (se carga solo si hace falta)
+        self._argos_tried = False
+        self.google_ok = True    # se apaga si Google bloquea/falla
+        self._google = None
+        self.stats = {"google": 0, "argos": 0, "sin_traducir": 0}
+        try:
+            from deep_translator import GoogleTranslator
+            self._google = GoogleTranslator(source="en", target="es")
+        except Exception as e:
+            self.google_ok = False
+            print(f"[aviso] sin Google Translate: {e}", file=sys.stderr)
+
+    def _load_argos(self):
+        if self._argos_tried:
+            return self.ok
+        self._argos_tried = True
         try:
             import ctranslate2, sentencepiece as spm
             self._ensure_model()
@@ -50,6 +69,37 @@ class Translator:
             self.ok = True
         except Exception as e:
             print(f"[aviso] sin traducción offline: {e}", file=sys.stderr)
+        return self.ok
+
+    def _google_es(self, text):
+        """Google Translate; None si falla/bloquea (y se apaga para
+        el resto de la ejecución, para no insistir contra un bloqueo)."""
+        if not self.google_ok or self._google is None:
+            return None
+        try:
+            # GoogleTranslator admite ~5000 caracteres por petición.
+            chunks, cur = [], ""
+            for s in sentences(text) or [text]:
+                if len(cur) + len(s) + 1 > 4500 and cur:
+                    chunks.append(cur); cur = s
+                else:
+                    cur = f"{cur} {s}".strip()
+            if cur:
+                chunks.append(cur)
+            out = []
+            for c in chunks:
+                out.append(self._google.translate(c))
+                time.sleep(0.5)  # pausa breve: pocas peticiones, sin prisa
+            res = " ".join(x.strip() for x in out if x and x.strip())
+            if res:
+                self.stats["google"] += 1
+                return res
+            raise ValueError("respuesta vacía de Google")
+        except Exception as e:
+            self.google_ok = False
+            print(f"[aviso] Google Translate falló ({e}); "
+                  "sigo con Argos offline.", file=sys.stderr)
+            return None
 
     def _ensure_model(self):
         if list(MODEL_DIR.glob("*/model/model.bin")):
@@ -70,7 +120,13 @@ class Translator:
 
     def es(self, text):
         text = clean(" ".join((text or "").split()))
-        if not text or not self.ok:
+        if not text:
+            return text
+        res = self._google_es(text)      # 1º Google
+        if res:
+            return res
+        if not self._load_argos():       # 2º Argos offline
+            self.stats["sin_traducir"] += 1
             return text
         try:
             res = self._one(text)
@@ -79,8 +135,13 @@ class Translator:
                 res = f"{self._one(a)}: {self._one(b)}"
             if res == text and len(text) > 40:  # reintento por frases
                 res = " ".join(self._one(x) for x in sentences(text)) or text
-            return res or text
+            if res and res != text:
+                self.stats["argos"] += 1
+                return res
+            self.stats["sin_traducir"] += 1
+            return text
         except Exception:
+            self.stats["sin_traducir"] += 1
             return text
 
 def clean(text):
@@ -188,6 +249,9 @@ def main():
     (DATA / "archive.json").write_text(
         json.dumps({"dates": dates}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
+    print(f"Traducción: Google {tr.stats['google']}, "
+          f"Argos {tr.stats['argos']}, "
+          f"sin traducir {tr.stats['sin_traducir']}")
     print(f"OK {today}: " + " | ".join(c["title_es"][:60] for c in chosen))
     return 0
 
