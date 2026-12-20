@@ -55,7 +55,7 @@ function ajustarTexto(win,part){
   const p=part.querySelector("p"); if(!p)return;
   p.style.fontSize="";
   let size=parseFloat(getComputedStyle(p).fontSize);
-  const min=10.5;
+  const min=12;
   while(win.scrollHeight>win.clientHeight+1&&size>min){
     size=Math.max(min,size-0.5);
     p.style.fontSize=size+"px";
