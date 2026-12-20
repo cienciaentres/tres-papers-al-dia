@@ -35,11 +35,22 @@ header{padding:16px 0 0}
 /* «Días anteriores» y «RSS» escritos a mano en negro, sin botón; rojo solo «Suscribirse» */
 .top-link{display:inline-block;font-family:"Caveat",cursive;font-weight:700;font-size:1.6rem;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap;transform:rotate(-1.5deg)}
 .top-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-/* Forma 4 de lado: correo a la izquierda sobre línea negra, botón sello a la derecha */
+/* Forma 4 de lado: correo a la izquierda, botón sello a la derecha.
+   La línea bajo el correo es un termómetro discreto: bulbo a la izquierda,
+   tubo fino con marquitas y líquido rojo que se llena al escribir. */
 form.subscribe{display:flex;gap:12px;align-items:flex-end}
-form.subscribe input{border:none;border-bottom:2.5px solid var(--ink);background:transparent;border-radius:0;padding:8px 4px;min-height:46px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;width:190px}
-form.subscribe input:focus{border-bottom-color:#C81E1E}
+.termometro{--relleno:0;position:relative;display:block;width:190px;padding-bottom:8px}
+.termometro::before{content:"";position:absolute;left:9px;right:0;bottom:1px;height:6px;
+  border:1.5px solid var(--ink);border-radius:999px;pointer-events:none;
+  background:repeating-linear-gradient(to right,transparent 0 17px,rgba(46,33,24,.35) 17px 18px) top/100% 2px no-repeat}
+.termometro::after{content:"";position:absolute;left:11px;bottom:3px;height:2px;border-radius:999px;
+  width:calc((100% - 13px)*var(--relleno));background:#C81E1E;pointer-events:none;transition:width .25s ease}
+.termometro .bulbo{position:absolute;left:0;bottom:-2px;width:13px;height:13px;border:1.5px solid var(--ink);
+  border-radius:50%;background:radial-gradient(circle,#C81E1E 0 3.5px,transparent 4px);pointer-events:none}
+.termometro:focus-within::before,.termometro:focus-within .bulbo{border-color:#C81E1E}
+form.subscribe input{border:none;background:transparent;border-radius:0;padding:8px 4px 4px 16px;min-height:38px;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;width:100%}
 form.subscribe input::placeholder{color:var(--faint)}
+@media(prefers-reduced-motion:reduce){.termometro::after{transition:none}}
 /* Botón «Suscribirse» sello antiguo (nº 2 elegido por Bilma) */
 form.subscribe button{cursor:pointer;background:transparent;color:#C81E1E;font-family:"Caveat",cursive;font-size:1.3rem;font-weight:700;line-height:1;border:2px solid #C81E1E;outline:1px dashed rgba(200,30,30,.55);outline-offset:-6px;border-radius:8px;min-height:42px;padding:3px 14px;transform:rotate(-1.2deg);transition:transform .15s}
 form.subscribe button:hover{transform:rotate(-1.2deg) translateY(-1px)}
@@ -171,7 +182,7 @@ img,svg,canvas{max-width:100%}
   header{padding-top:12px}
   .top-right{width:100%;gap:10px 14px}
   form.subscribe{flex:1 1 340px;max-width:460px}
-  form.subscribe input{flex:1 1 auto;width:auto;min-width:0;font-size:16px;min-height:48px}
+  .termometro{flex:1 1 auto;width:auto;min-width:0}form.subscribe input{font-size:16px;min-height:40px}
   form.subscribe button{min-height:44px;flex:none}
 }
 @media(max-width:640px){
@@ -214,7 +225,7 @@ img,svg,canvas{max-width:100%}
 @media(orientation:landscape) and (max-height:540px) and (min-width:640px){
   .topbar{flex-wrap:nowrap;justify-content:space-between}
   .top-right{width:auto;flex-wrap:nowrap}
-  form.subscribe{flex:none}form.subscribe input{width:160px;flex:none}
+  form.subscribe{flex:none}.termometro{width:160px;flex:none}
   .brand{font-size:2.2rem}.brand img{height:48px}
   .hero{padding:4px 8px 8px}h1{font-size:1.7rem}
   .cards{grid-template-columns:repeat(3,1fr);max-width:none;gap:12px}
@@ -234,7 +245,7 @@ img,svg,canvas{max-width:100%}
       <a class="brand" href="./"><span data-es-html="Ciencia <span class=en>en</span>" data-en-html="Science <span class=en>in</span>">Ciencia <span class="en">en</span></span><img src="logo.svg" alt="tres" width="202" height="224"></a>
       <div class="top-right">
         <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/shock" method="post" target="_blank">
-          <input type="email" name="email" placeholder="" required aria-label="Tu correo" data-es-aria="Tu correo" data-en-aria="Your email">
+          <span class="termometro"><input type="email" name="email" placeholder="" required aria-label="Tu correo" data-es-aria="Tu correo" data-en-aria="Your email"><span class="bulbo" aria-hidden="true"></span></span>
           <button type="submit" data-es="Suscribirse" data-en="Subscribe">Suscribirse</button>
         </form>
         <a class="top-link" href="archivo.html" data-es="Días anteriores" data-en="Previous days">Días anteriores</a>
@@ -303,6 +314,20 @@ var f=[];for(var i=0;i<260;i++)f.push({x:Math.random()*innerWidth,y:Math.random(
 (function loop(t){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
 f.forEach(function(o){o.y+=o.s;o.x+=Math.sin(t/900+o.p)*.35;if(o.y>c.height){o.y=-4;o.x=Math.random()*c.width}
 x.beginPath();x.arc(o.x,o.y,o.r,0,6.28);x.fill()});requestAnimationFrame(loop)})(0);})();</script>
+<script>
+/* Termómetro del correo: el líquido rojo avanza al escribir y se llena si el correo es válido */
+document.querySelectorAll(".termometro input").forEach(function(inp){
+  var caja=inp.closest(".termometro");
+  function llenar(){
+    var n=inp.value.trim().length;
+    var p=n===0?0:(inp.checkValidity()?1:Math.min(.92,n/22));
+    caja.style.setProperty("--relleno",p);
+  }
+  inp.addEventListener("input",llenar);
+  inp.addEventListener("change",llenar);
+  llenar();
+});
+</script>
 </body>
 </html>
 <!-- fecha corta -->
