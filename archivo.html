@@ -346,15 +346,16 @@ img,svg,canvas{max-width:100%}
   .nota-clip{display:none}
   .part .label-movil{display:block;font-family:"Caveat",cursive;font-weight:700;
     font-size:1.35rem;line-height:1;color:#C81E1E;margin-bottom:6px;
-    max-width:calc(100% - 64px)}
+    max-width:calc(100% - 82px)}
   .part p{font-size:15px;line-height:1.38}
-  .card.open .scientist{transform:translate(calc(100cqw - 78px),-6px) scale(.55);
+  .card.open .scientist{transform:translate(calc(100cqw - 86px),-12px) scale(.70);
     transform-origin:top left}
 }
 @media(min-width:641px) and (max-width:920px){
   .window{padding:18px 20px 14px}
   .part p{font-size:16px;line-height:1.42}
-  .card.open .scientist{transform:translate(calc(100cqw - 88px),-6px) scale(.55)}
+  .part p{padding-right:36px}
+  .card.open .scientist{transform:translate(calc(100cqw - 100px),-12px) scale(.70)}
 }
 .part .label-movil{display:none}
 @media(max-width:920px){.part .label-movil{display:block}}
@@ -396,7 +397,7 @@ img,svg,canvas{max-width:100%}
   </footer>
 </div>
 <script src="idioma.js?v=20261221rss"></script>
-<script src="fichas.js?v=20261221arrastre"></script>
+<script src="fichas.js?v=20261221muneco"></script>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString(window.CIENCIA_LANG==="en"?"en-GB":"es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
