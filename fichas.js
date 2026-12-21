@@ -41,7 +41,7 @@ function selloSVG(i){
 function fichaHTML(p,i,esc){
   const c=CIENTIFICOS[i%3];
   const caras=[0,1,2,3].map(n=>
-    `<img class="face${n===0?" on":""}" src="cientifico-${c.id}-${n}.svg" alt="${c.nombre}, ${ESTADOS[n]}" aria-hidden="${n!==0}">`).join("");
+    `<img class="face${n===0?" on":""}" draggable="false" src="cientifico-${c.id}-${n}.svg" alt="${c.nombre}, ${ESTADOS[n]}" aria-hidden="${n!==0}">`).join("");
   const partes=PARTES.map(([titulo,campo],j)=>
     `<section class="part p${j}" aria-hidden="true" aria-label="${titulo}"><span class="label-movil" aria-hidden="true">${titulo}</span><p>${esc(p[campo]||p[campo.replace(/_en$/,"")])}</p></section>`).join("");
   return `<article class="card card-${c.id}">
@@ -93,7 +93,26 @@ function activarFichas(raiz){
       win.setAttribute("aria-hidden",step>0?"false":"true");
       win.scrollTop=0;
     };
-    btn.addEventListener("click",avanzar);
-    win.addEventListener("click",avanzar);
+    // Toque sí, arrastre no: si el dedo se mueve más de 12px es
+    // scroll de la página y el click que llegue después se ignora,
+    // para no pasar de parte mientras se baja por las fichas.
+    let inicio=null,arrastrado=false;
+    const alPulsar=e=>{inicio={x:e.clientX,y:e.clientY};arrastrado=false;};
+    const alMover=e=>{
+      if(inicio&&Math.hypot(e.clientX-inicio.x,e.clientY-inicio.y)>12)
+        arrastrado=true;
+    };
+    const alSoltar=()=>{inicio=null;};
+    const alTocar=e=>{
+      if(arrastrado){arrastrado=false;e.preventDefault();return;}
+      avanzar();
+    };
+    [btn,win].forEach(el=>{
+      el.addEventListener("pointerdown",alPulsar,{passive:true});
+      el.addEventListener("pointermove",alMover,{passive:true});
+      el.addEventListener("pointerup",alSoltar,{passive:true});
+      el.addEventListener("pointercancel",alSoltar,{passive:true});
+      el.addEventListener("click",alTocar);
+    });
   });
 }
