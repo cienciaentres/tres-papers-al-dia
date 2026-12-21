@@ -1,71 +1,71 @@
 {
-  "date": "2026-12-20",
-  "updated_at": "2026-12-20T07:04:38Z",
+  "date": "2026-12-21",
+  "updated_at": "2026-12-21T12:19:23Z",
   "papers": [
     {
-      "area": "Clima y atmósfera",
-      "title_es": "Coherencia de la resiliencia de AMOC en una jerarquía modelo",
-      "title_original": "Coherence of AMOC resilience across a model hierarchy",
+      "area": "Inteligencia artificial",
+      "area_en": "Artificial intelligence",
+      "title_en": "DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints",
+      "title_es": "DispatchEvolve: Evolución de la política autónoma para motores de despachado industrial con perfiles multiobjetivos",
+      "title_original": "DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints",
       "authors": [
-        "Andreas Morr",
-        "Reyk Börner",
-        "Sjoerd Terpstra",
-        "Christian Kuehn"
+        "Zirui Yuan",
+        "Tongfei Lyu",
+        "Kai Wan",
+        "Xu Liu"
       ],
-      "published": "2026-12-17",
-      "que_han_descubierto": "La AMOC, la gran circulación del Atlántico, es clave para el clima global y su posible colapso sería uno de los eventos más graves del cambio climático. Medir su resiliencia —su capacidad de seguir activa ante perturbaciones— es muy importante científica y socialmente.",
-      "como_llegaron_ahi": "Estas observaciones apuntan a posibles deficiencias en la compatibilidad modelo y los desafíos en la aplicación de conceptos de resiliencia en los sistemas del mundo real.",
-      "para_que_sirve": "Nuestros hallazgos tienen implicaciones directas para la detectabilidad y anticipación de un posible colapso AMOC de señales de alerta temprana observacionales o basadas en modelos.",
+      "published": "2026-12-18",
+      "que_han_descubierto": "Los motores de despachado deben adaptarse continuamente a la demanda cambiante, la oferta y el comportamiento de los conductores al tiempo que protegen múltiples objetivos de negocios acoplados.",
+      "como_llegaron_ahi": "Desde este archivo, una evaluación entrenada en los registros históricos de A/B los clasifica para la próxima prueba en línea o ronda.",
+      "para_que_sirve": "Página del proyecto: https://dispatchevolve.github.io/.",
+      "que_han_descubierto_en": "Ride-hailing dispatch engines must continually adapt to changing demand, supply, and driver behavior while protecting multiple coupled business objectives.",
+      "como_llegaron_ahi_en": "From this archive, an assessment trained on historical A/B records ranks them for the next round or online test.",
+      "para_que_sirve_en": "Project page: https://dispatchevolve.github.io/.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.29312v1",
-      "area_en": "Climate and atmosphere",
-      "title_en": "Coherence of AMOC resilience across a model hierarchy",
-      "que_han_descubierto_en": "The AMOC, the great Atlantic circulation, is key to the global climate, and its possible collapse would be one of the gravest events of climate change. Measuring its resilience —its ability to stay active when disturbed— matters greatly, scientifically and socially.",
-      "como_llegaron_ahi_en": "These observations point to possible shortcomings in model compatibility and to the challenges of applying resilience concepts to real-world systems.",
-      "para_que_sirve_en": "Our findings have direct implications for detecting and anticipating a possible AMOC collapse from observational or model-based early-warning signals."
+      "source_url": "http://arxiv.org/abs/2612.31313v1"
     },
     {
-      "area": "Galaxias",
-      "title_es": "La evolución de la fracción r-process en el disco de Vía Láctea",
-      "title_original": "The Evolution of the r-Process Fraction in the Milky Way Disk",
+      "area": "Salud y medicina",
+      "area_en": "Health and medicine",
+      "title_en": "Microstructured anthropomorphic skull phantoms for transcranial ultrasound",
+      "title_es": "Fármacos antropomórficos microestructurados para ecografía transcraneal",
+      "title_original": "Microstructured anthropomorphic skull phantoms for transcranial ultrasound",
       "authors": [
-        "Erin Huntzinger",
-        "Erika M. Holmbeck",
-        "Stefano Valenti"
+        "Saskia Menzer",
+        "Amelie Wüllner",
+        "Leonie Lentz",
+        "Jan Laufer"
       ],
-      "published": "2026-12-17",
-      "que_han_descubierto": "Los elementos pesados de las atmósferas estelares, formados por captura de neutrones, cuentan cómo ha evolucionado la composición química de la Vía Láctea. Aún no está claro cuántos eventos de enriquecimiento hicieron falta para producir los que hoy observamos en su disco.",
-      "como_llegaron_ahi": "Presentan un método nuevo para aislar qué fracción de esos elementos del disco de la Vía Láctea vino de la captura rápida de neutrones (proceso r), ajustando los patrones de las estrellas con un modelo de dos componentes.",
-      "para_que_sirve": "El método es más fiable para los elementos más pesados de la captura de neutrones (Sm, Eu, Gd, Dy), dominados por el proceso r; los producidos sobre todo por otros procesos pueden necesitar un modelo más complejo.",
+      "published": "2026-12-18",
+      "que_han_descubierto": "El ultrasonido está fuertemente distorsionado y atenuado por el hueso del cráneo humano, que es un desafío persistente para las aplicaciones de ultrasonido transcraneal, específicamente fotoacústico (PAI) y ultrasonido focalizado (FUS).",
+      "como_llegaron_ahi": "Diseñamos fantasmas antropomorfos de cráneo impresos en 3D basados en un micro-CT de un cráneo humano ex vivo para evaluar los efectos de atenuación y aberración como el desfocamiento de ondas acústicas.",
+      "para_que_sirve": "Esto permite la fabricación de estructuras porosas y permeables al agua que son la principal fuente de aberración acústica y atenuación en el tejido óseo.Para compensar la baja densidad y velocidad de sonido del PLA en comparación con el hueso.",
+      "que_han_descubierto_en": "Ultrasound is strongly distorted and attenuated by human skull bone, which is a persistent challenge for transcranial ultrasound applications, specifically photoacoustic imaging (PAI) and focused ultrasound (FUS).",
+      "como_llegaron_ahi_en": "We designed and 3D-printed anthropomorphic skull phantoms based on a micro-CT of an ex vivo human skull to evaluate attenuation and aberration effects such as defocusing of acoustic waves.",
+      "para_que_sirve_en": "This enables the fabrication of porous, water-permeable structures that are the primary source of acoustic aberration and attenuation in bone tissue.To compensate for the low density and sound speed of PLA compared to bone.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.29290v1",
-      "area_en": "Galaxies",
-      "title_en": "The Evolution of the r-Process Fraction in the Milky Way Disk",
-      "que_han_descubierto_en": "The heavy elements in stellar atmospheres, formed by neutron capture, tell how the Milky Way's chemical composition has evolved. It is still unclear how many enrichment events it took to produce the ones we observe today in its disk.",
-      "como_llegaron_ahi_en": "They present a new method to isolate what fraction of those elements in the Milky Way disk came from rapid neutron capture (the r-process), fitting stellar patterns with a two-component model.",
-      "para_que_sirve_en": "The method is more reliable for the heaviest neutron-capture elements (Sm, Eu, Gd, Dy), dominated by the r-process; those made mainly by other processes may need a more complex model."
+      "source_url": "http://arxiv.org/abs/2612.31258v1"
     },
     {
-      "area": "Moléculas de la vida",
-      "title_es": "Latent-X3: Anticuerpo Diseño para Desafíos Terapéuticos Frontier",
-      "title_original": "Latent-X3: Antibody Design for Frontier Therapeutic Challenges",
+      "area": "Señales y sonido",
+      "area_en": "Signals and sound",
+      "title_en": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
+      "title_es": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
+      "title_original": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
       "authors": [
-        " Latent Labs Team",
-        "Daniella Pretorius",
-        "Simon Mathis",
-        "Rebecca Bartke-Croughan"
+        "Faraz Barati",
+        "Ronny Hadani",
+        "Jeffrey G. Andrews"
       ],
-      "published": "2026-12-17",
-      "que_han_descubierto": "Los anticuerpos terapéuticos deben hacer más que unirse con fuerza: modular objetivos difíciles, distinguir los muy parecidos y funcionar en formatos avanzados como los biespecíficos. Diseñarlos por ordenador, solo desde la secuencia, es un objetivo de larga data.",
-      "como_llegaron_ahi": "Con Latent-X3, presentamos un modelo de IA de frontera que representa un paso significativo hacia el diseño de cero instantáneas de puntos de partida terapéuticos.",
-      "para_que_sirve": "La precisión de Latent-X3 se vio en la unión selectiva en siete objetivos, tres estructuras experimentales que coinciden con los complejos diseñados a precisión atómica y un 100 % de éxito en 24 antígenos de referencia.",
+      "published": "2026-12-18",
+      "que_han_descubierto": "Zak-transform-based orthogonal time frequency space (Zak-OTFS) modulation is a recently discovered waveform that is stable in dynamic environments for both communication and sensing.",
+      "como_llegaron_ahi": "Utilizando ambos, como en la detección integrada y la comunicación (ISAC), es difícil porque el canal de demora eficaz--Doppler (DD) observado con un filtro no se puede utilizar directamente con otro.",
+      "para_que_sirve": "Las simulaciones muestran una mejora de la eficiencia espectral mediante una mejor utilización piloto con una relación de señal a ruido de baja a moderada, con un rendimiento que puede acercarse a la información del estado del canal perfecto.",
+      "que_han_descubierto_en": "Zak-transform-based orthogonal time frequency space (Zak-OTFS) modulation is a recently discovered waveform that is stable in dynamic environments for both communication and sensing.",
+      "como_llegaron_ahi_en": "Using both, such as in integrated sensing and communication (ISAC), is difficult because the effective delay--Doppler (DD) channel observed with one filter cannot be used directly with another.",
+      "para_que_sirve_en": "Simulations show improved spectral efficiency through better pilot utilization at low-to-moderate signal-to-noise ratio, with performance that can approach that of perfect channel state information.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.28900v1",
-      "area_en": "Molecules of life",
-      "title_en": "Latent-X3: Antibody Design for Frontier Therapeutic Challenges",
-      "que_han_descubierto_en": "Therapeutic antibodies must do more than bind strongly: modulate difficult targets, tell very similar ones apart and work in advanced formats such as bispecifics. Designing them by computer, from sequence alone, is a long-standing goal.",
-      "como_llegaron_ahi_en": "With Latent-X3, we present a frontier AI model that is a significant step towards zero-shot design of therapeutic starting points.",
-      "para_que_sirve_en": "Latent-X3's accuracy showed in selective binding across seven targets, three experimental structures matching the designed complexes at atomic precision, and 100% success on 24 reference antigens."
+      "source_url": "http://arxiv.org/abs/2612.31346v1"
     }
   ]
 }
