@@ -50,7 +50,7 @@
       "area": "Señales y sonido",
       "area_en": "Signals and sound",
       "title_en": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
-      "title_es": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
+      "title_es": "Convertir el canal entre configuraciones Zak-OTFS con el método MMSE",
       "title_original": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
       "authors": [
         "Faraz Barati",
@@ -58,7 +58,7 @@
         "Jeffrey G. Andrews"
       ],
       "published": "2026-12-18",
-      "que_han_descubierto": "Zak-transform-based orthogonal time frequency space (Zak-OTFS) modulation is a recently discovered waveform that is stable in dynamic environments for both communication and sensing.",
+      "que_han_descubierto": "La modulación Zak-OTFS, basada en la transformada de Zak, es una forma de onda descubierta hace poco que se mantiene estable en entornos cambiantes, tanto para comunicarse como para detectar.",
       "como_llegaron_ahi": "Utilizando ambos, como en la detección integrada y la comunicación (ISAC), es difícil porque el canal de demora eficaz--Doppler (DD) observado con un filtro no se puede utilizar directamente con otro.",
       "para_que_sirve": "Las simulaciones muestran una mejora de la eficiencia espectral mediante una mejor utilización piloto con una relación de señal a ruido de baja a moderada, con un rendimiento que puede acercarse a la información del estado del canal perfecto.",
       "que_han_descubierto_en": "Zak-transform-based orthogonal time frequency space (Zak-OTFS) modulation is a recently discovered waveform that is stable in dynamic environments for both communication and sensing.",

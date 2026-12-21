@@ -53,6 +53,13 @@ class Translator:
         except Exception as e:
             self.google_ok = False
             print(f"[aviso] sin Google Translate: {e}", file=sys.stderr)
+        self._mymemory = None
+        try:
+            from deep_translator import MyMemoryTranslator
+            self._mymemory = MyMemoryTranslator(source="en-GB",
+                                                 target="es-ES")
+        except Exception:
+            pass
 
     def _load_argos(self):
         if self._argos_tried:
@@ -118,31 +125,51 @@ class Translator:
         out = self.tr.translate_batch([toks], beam_size=4)[0].hypotheses[0]
         return self.sp.decode(out).strip()
 
+    def _mymemory_es(self, text):
+        """MyMemory (gratuito) como tercer respaldo; None si falla."""
+        if self._mymemory is None or len(text) > 450:
+            return None
+        try:
+            res = self._mymemory.translate(text)
+            if res and res.strip() and res.strip() != text:
+                return res.strip()
+        except Exception:
+            pass
+        return None
+
     def es(self, text):
         text = clean(" ".join((text or "").split()))
         if not text:
             return text
         res = self._google_es(text)      # 1º Google
+        if res and res != text:
+            return res
+        if self._load_argos():           # 2º Argos offline
+            try:
+                res = self._one(text)
+                if res == text and ": " in text:  # títulos con dos puntos
+                    a, b = text.split(": ", 1)
+                    res = f"{self._one(a)}: {self._one(b)}"
+                if res == text and len(text) > 40:  # reintento por frases
+                    res = " ".join(self._one(x)
+                                   for x in sentences(text)) or text
+                if res and res != text:
+                    self.stats["argos"] += 1
+                    return res
+            except Exception:
+                pass
+        # 3º MyMemory y 4º reintento de Google tras una espera:
+        # que ningún título salga en inglés sin haberlo intentado todo.
+        res = self._mymemory_es(text)
         if res:
             return res
-        if not self._load_argos():       # 2º Argos offline
-            self.stats["sin_traducir"] += 1
-            return text
-        try:
-            res = self._one(text)
-            if res == text and ": " in text:  # títulos con dos puntos
-                a, b = text.split(": ", 1)
-                res = f"{self._one(a)}: {self._one(b)}"
-            if res == text and len(text) > 40:  # reintento por frases
-                res = " ".join(self._one(x) for x in sentences(text)) or text
-            if res and res != text:
-                self.stats["argos"] += 1
-                return res
-            self.stats["sin_traducir"] += 1
-            return text
-        except Exception:
-            self.stats["sin_traducir"] += 1
-            return text
+        time.sleep(3)
+        self.google_ok = True
+        res = self._google_es(text)
+        if res and res != text:
+            return res
+        self.stats["sin_traducir"] += 1
+        return text
 
 def clean(text):
     # Quita LaTeX de los resúmenes de arXiv ($...$, \\sim, etc.)
