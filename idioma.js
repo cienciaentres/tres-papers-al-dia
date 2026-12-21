@@ -9,8 +9,20 @@
   window.CIENCIA_LANG=lang;
   document.documentElement.lang=lang;
 
-  var css=".topbar{position:relative;padding-right:56px}"+
-    ".lang-toggle{position:absolute;top:0;right:0;z-index:6;flex:none;background:none;border:0;padding:2px;cursor:pointer;line-height:0}"+
+  // El matraz va en la misma fila que los enlaces, justo antes de
+  // RSS, para que RSS siga en el extremo derecho y el matraz no
+  // caiga debajo del termómetro. Sin fila de enlaces (Suscribirse),
+  // esquina superior derecha sin desplazar la marca.
+  var css=".topbar{position:relative}"+
+    ".top-right{flex-wrap:nowrap}"+
+    ".top-right form.subscribe{flex:1 1 auto;min-width:0}"+
+    ".top-right .termometro{min-width:0}"+
+    ".top-right .top-link{flex:none}"+
+    "@media(max-width:640px){.top-right{flex-wrap:wrap}"+
+    ".top-right form.subscribe{order:2;flex:1 1 100%}"+
+    ".top-right .lang-toggle{margin-left:auto}}"+
+    ".lang-toggle{flex:none;background:none;border:0;padding:2px;cursor:pointer;line-height:0}"+
+    ".lang-toggle.esquina{position:absolute;top:0;right:0;z-index:6}"+
     ".lang-toggle svg{width:40px;height:48px;display:block;transition:transform .25s}"+
     ".lang-toggle:hover svg{transform:rotate(-4deg)}"+
     ".lang-toggle .liquido{fill:#C81E1E;transition:fill .3s}"+
@@ -49,10 +61,15 @@
     if(tit)document.title=tit.getAttribute("data-"+lang);
     var meta=document.querySelector('meta[name="description"][data-es]');
     if(meta)meta.setAttribute("content",meta.getAttribute("data-"+lang));
-    var destino=document.querySelector(".topbar");
+    var fila=document.querySelector(".top-right");
+    var destino=fila||document.querySelector(".topbar");
     if(destino&&!document.querySelector(".lang-toggle")){
-      destino.insertAdjacentHTML("beforeend",matraz());
-      destino.querySelector(".lang-toggle").addEventListener("click",function(){
+      var rss=fila?fila.querySelector('a[href="suscribirse.html"]'):null;
+      if(rss)rss.insertAdjacentHTML("beforebegin",matraz());
+      else destino.insertAdjacentHTML("beforeend",matraz());
+      var boton=destino.querySelector(".lang-toggle");
+      if(!fila)boton.classList.add("esquina");
+      boton.addEventListener("click",function(){
         try{localStorage.setItem("ciencia-lang",lang==="es"?"en":"es");}catch(e){}
         location.reload();
       });
