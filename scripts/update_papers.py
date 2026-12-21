@@ -215,6 +215,24 @@ USE_WORDS = ("may", "could", "potential", "application", "implication",
              "future", "enable", "important for", "suggest", "highlight",
              "open", "provide", "useful", "advance")
 
+# Frases de relleno de los resúmenes que nunca deben salir como
+# parte de una ficha: enlaces, página del proyecto, código
+# disponible, agradecimientos o correos (en inglés y en español).
+# Pasó el 2026-12-21: «para qué sirve» salió como «Página del
+# proyecto: https://…» porque el resumen terminaba así.
+BASURA = re.compile(
+    r"https?://|www\.|\b[\w.+-]+@[\w-]+\.[\w.]+\b|"
+    r"project (page|website|site)|página del proyecto|"
+    r"code (is |will be )?(available|released)|"
+    r"código (disponible|en)|source code|github\.io|github\.com|"
+    r"acknowledg|agradec|we thank|funding|financiado por|"
+    r"available at|disponible en|supplementary material|"
+    r"material suplementario|correspondence|corresponding author",
+    re.IGNORECASE)
+
+def es_basura(frase):
+    return bool(BASURA.search(frase or ""))
+
 # La ventanita tiene letra fija y un hueco fijo: cada parte debe
 # caber entera sin encoger la letra, sin recortar en pantalla y
 # sin scroll interno. El caso más justo es el móvil (forma 3:
@@ -250,9 +268,12 @@ def acortar(text, limite=MAX_PARTE):
     return (corte[:i] if i > 0 else corte).rstrip(" ,;:") + "…"
 
 def build_card(paper, area_label, tr, area_en=""):
-    s = sentences(paper["summary"])
+    # Fuera enlaces, página del proyecto, código, agradecimientos
+    # y correos antes de elegir las frases de cada parte.
+    s = [x for x in sentences(paper["summary"]) if not es_basura(x)]
     if len(s) < 3:
-        s = s + [paper["summary"]]
+        s = s + [x for x in sentences(paper["summary"])
+                 if not es_basura(x)] or [paper["summary"]]
     discovered = " ".join(s[:2])
     method = next((x for x in s[1:] if any(w in x.lower()
                    for w in METHOD_WORDS)), s[len(s) // 2])
