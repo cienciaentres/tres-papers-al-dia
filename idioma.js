@@ -9,7 +9,8 @@
   window.CIENCIA_LANG=lang;
   document.documentElement.lang=lang;
 
-  var css=".lang-toggle{flex:none;background:none;border:0;padding:2px;cursor:pointer;line-height:0}"+
+  var css=".topbar{position:relative;padding-right:56px}"+
+    ".lang-toggle{position:absolute;top:0;right:0;z-index:6;flex:none;background:none;border:0;padding:2px;cursor:pointer;line-height:0}"+
     ".lang-toggle svg{width:40px;height:48px;display:block;transition:transform .25s}"+
     ".lang-toggle:hover svg{transform:rotate(-4deg)}"+
     ".lang-toggle .liquido{fill:#C81E1E;transition:fill .3s}"+
@@ -48,8 +49,7 @@
     if(tit)document.title=tit.getAttribute("data-"+lang);
     var meta=document.querySelector('meta[name="description"][data-es]');
     if(meta)meta.setAttribute("content",meta.getAttribute("data-"+lang));
-    var destino=document.querySelector(".top-right")||
-                document.querySelector(".topbar");
+    var destino=document.querySelector(".topbar");
     if(destino&&!document.querySelector(".lang-toggle")){
       destino.insertAdjacentHTML("beforeend",matraz());
       destino.querySelector(".lang-toggle").addEventListener("click",function(){
