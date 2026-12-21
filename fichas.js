@@ -43,7 +43,7 @@ function fichaHTML(p,i,esc){
   const caras=[0,1,2,3].map(n=>
     `<img class="face${n===0?" on":""}" src="cientifico-${c.id}-${n}.svg" alt="${c.nombre}, ${ESTADOS[n]}" aria-hidden="${n!==0}">`).join("");
   const partes=PARTES.map(([titulo,campo],j)=>
-    `<section class="part p${j}" aria-hidden="true" aria-label="${titulo}"><p>${esc(p[campo]||p[campo.replace(/_en$/,"")])}</p></section>`).join("");
+    `<section class="part p${j}" aria-hidden="true" aria-label="${titulo}"><span class="label-movil" aria-hidden="true">${titulo}</span><p>${esc(p[campo]||p[campo.replace(/_en$/,"")])}</p></section>`).join("");
   return `<article class="card card-${c.id}">
     <span class="stamp" aria-hidden="true">${selloSVG(i)}</span>
     <div class="card-head">

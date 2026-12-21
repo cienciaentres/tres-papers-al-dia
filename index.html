@@ -301,6 +301,34 @@ img,svg,canvas{max-width:100%}
   .nota-clip .nota-dice{font-size:1.35rem}
   .nota-clip .clip{top:-14px;left:-6px;width:15px;height:32px}}
 @media(prefers-reduced-motion:reduce){.nota-clip{transition:none}.nota-clip.pop{animation:none}}
+
+/* Forma 3 elegida por Bilma (móvil): ventanita a ficha entera.
+   Al abrirse usa todo el cuadrado, el científico se aparta a la
+   esquina superior derecha y el texto completo de cada parte se
+   ve entero, sin arrastrar dentro y sin recortar. Mismo tamaño y
+   disposición de fichas: dos cuadrados a la vista y bajando un
+   poco, el tercero. La nota con clip sigue en escritorio; en
+   móvil el enunciado va manuscrito en rojo arriba, como en el
+   ejemplo elegido, para dejar sitio al texto. */
+@media(max-width:920px){
+  .card{container-type:inline-size}
+  .window{left:4px;right:4px;top:4px;bottom:4px;overflow:hidden;
+    padding:16px 16px 12px;border-radius:20px}
+  .nota-clip{display:none}
+  .part .label-movil{display:block;font-family:"Caveat",cursive;font-weight:700;
+    font-size:1.35rem;line-height:1;color:#C81E1E;margin-bottom:6px;
+    max-width:calc(100% - 64px)}
+  .part p{font-size:15px;line-height:1.38}
+  .card.open .scientist{transform:translate(calc(100cqw - 78px),-6px) scale(.55);
+    transform-origin:top left}
+}
+@media(min-width:641px) and (max-width:920px){
+  .window{padding:18px 20px 14px}
+  .part p{font-size:16px;line-height:1.42}
+  .card.open .scientist{transform:translate(calc(100cqw - 88px),-6px) scale(.55)}
+}
+.part .label-movil{display:none}
+@media(max-width:920px){.part .label-movil{display:block}}
 </style>
 </head>
 <body>
@@ -328,7 +356,7 @@ img,svg,canvas{max-width:100%}
   </main>
 </div>
 <script src="idioma.js?v=20261221rss"></script>
-<script src="fichas.js?v=20261220clipreal"></script>
+<script src="fichas.js?v=20261221fichaentera"></script>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(data){

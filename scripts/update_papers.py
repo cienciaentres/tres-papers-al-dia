@@ -215,12 +215,14 @@ USE_WORDS = ("may", "could", "potential", "application", "implication",
              "future", "enable", "important for", "suggest", "highlight",
              "open", "provide", "useful", "advance")
 
-# La ventanita tiene letra fija (18px) y un hueco fijo: cada parte
-# debe caber sin encoger la letra ni desplazar. A ese tamaño entran
-# unas 8 líneas de ~34 caracteres, así que cada parte se limita a
-# 275 caracteres, recortando por frases completas (y si una sola
-# frase se pasa, por la última coma o punto y coma que quepa).
-MAX_PARTE = 275
+# La ventanita tiene letra fija y un hueco fijo: cada parte debe
+# caber entera sin encoger la letra, sin recortar en pantalla y
+# sin scroll interno. El caso más justo es el móvil (forma 3:
+# ventanita a ficha entera, 15px, unas 7 líneas de ~38 caracteres
+# en un cuadrado de 214px), así que cada parte se limita a 240
+# caracteres, recortando por frases completas (y si una sola frase
+# se pasa, por la última coma o punto y coma que quepa).
+MAX_PARTE = 240
 
 def acortar(text, limite=MAX_PARTE):
     text = " ".join((text or "").split())
