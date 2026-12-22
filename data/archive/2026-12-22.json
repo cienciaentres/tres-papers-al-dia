@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22T03:57:52Z",
+  "papers": [
+    {
+      "area": "Materiales",
+      "area_en": "Materials",
+      "title_en": "Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces",
+      "title_es": "Competencia entre superconductividad y ferromagnetismo en gases de electrones bidimensionales (111) interfaces KTaO3/LaTiO3",
+      "title_original": "Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces",
+      "authors": [
+        "Mostafa I. S. Marzouk",
+        "Anupam K. Singh",
+        "Igor Maznichenko",
+        "Malleswararao Tangi"
+      ],
+      "published": "2026-12-19",
+      "que_han_descubierto": "La coexistencia del ferromagnetismo y la superconductividad es rara debido al conflicto entre el arreglo de giro antiparalelo dentro de un par de Cooper y la alineación de giro paralela en ferromagnetes típicos.",
+      "como_llegaron_ahi": "Aquí mostramos que tanto la superconductividad como el ferromagnetismo existen dentro de alta movilidad, gases de electrones bidimensionales (2DEGs) formados en la interfaz entre (111) superficies orientadas de cristales individuales del…",
+      "para_que_sirve": "Notablemente, podríamos distinguir el magnetismo masivo inducido de la vacante de oxígeno en el sustrato KTO del magnetismo de los 2DEG que probablemente surge de la inclinación octadral TiO6 en la interfaz KTO/LTO.",
+      "que_han_descubierto_en": "The coexistence of ferromagnetism and superconductivity is rare due to the conflict between the anti-parallel spin arrangement within a Cooper pair and the parallel spin alignment in typical ferromagnets.",
+      "como_llegaron_ahi_en": "Here we show that both superconductivity and ferromagnetism exist within high mobility, two-dimensional electron gases (2DEGs) formed at the interface between (111) oriented surfaces of single crystals of the nonmagnetic band insulator…",
+      "para_que_sirve_en": "Notably, we could distinguish oxygen vacancy induced bulk magnetism in the KTO substrate from magnetism of the 2DEGs that likely arises from TiO6 octahedral tilting in the KTO/LTO interface.",
+      "source_name": "arXiv",
+      "source_url": "http://arxiv.org/abs/2612.32500v1"
+    },
+    {
+      "area": "Robótica",
+      "area_en": "Robotics",
+      "title_en": "Fast Online Learning for Magnetic Control",
+      "title_es": "Aprendizaje rápido en línea para control magnético",
+      "title_original": "Fast Online Learning for Magnetic Control",
+      "authors": [
+        "Dominik Berger",
+        "Jasan Zughaibi",
+        "Lucky Mohutsiwa",
+        "Denis von Arx"
+      ],
+      "published": "2026-12-19",
+      "que_han_descubierto": "Los sistemas de navegación electromagnética proporcionan el ancho de banda de accionamiento necesario para el movimiento rápido, pero los efectos que son difíciles de modelar.",
+      "como_llegaron_ahi": "En comparación con el control de retroalimentación solo en las trayectorias invisibles, la llave aprendida permite un seguimiento simultáneo de posición de punta y orientación en un robot continuum magnético y reduce el error de posición…",
+      "para_que_sirve": "Combinado con un controlador de alto nivel, la llave aprendida también permite al robot continuo equilibrar una bola en su punta.",
+      "que_han_descubierto_en": "Electromagnetic navigation systems provide the actuation bandwidth needed for fast motion, but effects that are difficult to model, such as the elastic coupling of a continuum robot or nonlinearities of the magnetic field.",
+      "como_llegaron_ahi_en": "Compared with feedback control alone on unseen trajectories, the learned wrench enables simultaneous tip position and orientation tracking on a magnetic continuum robot and reduces the RMS tip position error from 4.5 to 1.2 mm at a peak…",
+      "para_que_sirve_en": "Combined with a higher-level controller, the learned wrench also enables the continuum robot to balance a ball on its tip.",
+      "source_name": "arXiv",
+      "source_url": "http://arxiv.org/abs/2612.32465v1"
+    },
+    {
+      "area": "Espacio y planetas",
+      "area_en": "Space and planets",
+      "title_en": "Competition between slantwise convection and baroclinic eddies in icy moon oceans: the role of ice shell thickness gradients",
+      "title_es": "Competencia entre la convección slantwise y los eddies baroclinicos en los océanos de luna helada: el papel de los gradientes de espesor de capa de hielo",
+      "title_original": "Competition between slantwise convection and baroclinic eddies in icy moon oceans: the role of ice shell thickness gradients",
+      "authors": [
+        "Yaoxuan Zeng",
+        "Malte F. Jansen"
+      ],
+      "published": "2026-12-19",
+      "que_han_descubierto": "La observación de los océanos de luna helada es difícil porque están escondidos bajo capas de hielo gruesas.",
+      "como_llegaron_ahi": "Por lo tanto, las observaciones de la geometría de los proyectiles de hielo pueden ayudar a limitar la dinámica oceánica.",
+      "para_que_sirve": "Para Enceladus y Titan, predicemos que los eddies baroclinicos dominan el transporte de calor oceánico, lo que sugiere que el transporte de calor oceánico por sí solo es poco probable que mantenga su geometría inferida de hielo actual.",
+      "que_han_descubierto_en": "Observing icy moon oceans is challenging because they are hidden beneath thick ice shells.",
+      "como_llegaron_ahi_en": "Therefore, observations of ice shell geometry may help constrain ocean dynamics.",
+      "para_que_sirve_en": "For Enceladus and Titan, we predict that baroclinic eddies dominate ocean heat transport, suggesting that ocean heat transport alone is unlikely to maintain their inferred present-day ice shell geometry.",
+      "source_name": "arXiv",
+      "source_url": "http://arxiv.org/abs/2612.31828v1"
+    }
+  ]
+}
