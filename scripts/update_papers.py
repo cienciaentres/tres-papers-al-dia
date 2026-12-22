@@ -163,24 +163,6 @@ class Translator:
         res = self._mymemory_es(text)
         if res:
             return res
-        # Por frases con MyMemory: una frase suelta a veces sí se
-        # traduce aunque el texto entero haya fallado en todo.
-        partes = sentences(text) or [text]
-        if len(partes) > 1 or len(text) > 120:
-            trozos = []
-            for parte in partes:
-                trozo = self._mymemory_es(parte)
-                if not trozo and len(parte) > 120:
-                    mitad = len(parte) // 2
-                    corte = parte.rfind(", ", 0, mitad + 40)
-                    if corte > 40:
-                        a = self._mymemory_es(parte[:corte + 1])
-                        b = self._mymemory_es(parte[corte + 2:])
-                        trozo = f"{a} {b}" if a and b else None
-                trozos.append(trozo or parte)
-            res = " ".join(trozos)
-            if res != text:
-                return res
         time.sleep(3)
         self.google_ok = True
         res = self._google_es(text)
@@ -318,7 +300,18 @@ def build_card(paper, area_label, tr, area_en=""):
     }
 
 def main():
-    today = date.today()
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("Europe/Madrid")).date()
+    # Idempotente: si hoy ya está publicado, no regenerar. Así el
+    # workflow puede reintentarlo varias veces la misma mañana sin
+    # cambiar los papers ni duplicar la newsletter.
+    try:
+        current = json.loads((DATA / "today.json").read_text(encoding="utf-8"))
+        if current.get("date") == today.isoformat() and len(current.get("papers", [])) == 3:
+            print(f"Ya está publicado hoy ({today}); no se toca nada.")
+            return 0
+    except Exception:
+        pass
     seed = today.toordinal()
     chosen, used_urls = [], set()
     # Tres áreas distintas según el día; si una falla, se prueba la siguiente.
