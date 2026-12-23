@@ -1,70 +1,70 @@
 {
-  "date": "2026-12-22",
-  "updated_at": "2026-12-22T03:57:52Z",
+  "date": "2026-12-23",
+  "updated_at": "2026-12-23T07:26:55Z",
   "papers": [
     {
-      "area": "Materiales",
-      "area_en": "Materials",
-      "title_en": "Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces",
-      "title_es": "Competencia entre superconductividad y ferromagnetismo en gases de electrones bidimensionales (111) interfaces KTaO3/LaTiO3",
-      "title_original": "Competition between superconductivity and ferromagnetism in two-dimensional electron gases at (111) KTaO3/LaTiO3 interfaces",
+      "area": "Naturaleza y evolución",
+      "area_en": "Nature and evolution",
+      "title_en": "Structuring contact matrices only by age biases epidemic model outcomes",
+      "title_es": "Mirar solo la edad al contar contactos sesga lo que predicen los modelos de epidemias",
+      "title_original": "Structuring contact matrices only by age biases epidemic model outcomes",
       "authors": [
-        "Mostafa I. S. Marzouk",
-        "Anupam K. Singh",
-        "Igor Maznichenko",
-        "Malleswararao Tangi"
+        "Tom Britton",
+        "Leon Danon",
+        "Nick Golding",
+        "Michael J. Plank"
       ],
-      "published": "2026-12-19",
-      "que_han_descubierto": "La coexistencia del ferromagnetismo y la superconductividad es rara debido al conflicto entre el arreglo de giro antiparalelo dentro de un par de Cooper y la alineación de giro paralela en ferromagnetes típicos.",
-      "como_llegaron_ahi": "Aquí mostramos que tanto la superconductividad como el ferromagnetismo existen dentro de alta movilidad, gases de electrones bidimensionales (2DEGs) formados en la interfaz entre (111) superficies orientadas de cristales individuales del…",
-      "para_que_sirve": "Notablemente, podríamos distinguir el magnetismo masivo inducido de la vacante de oxígeno en el sustrato KTO del magnetismo de los 2DEG que probablemente surge de la inclinación octadral TiO6 en la interfaz KTO/LTO.",
-      "que_han_descubierto_en": "The coexistence of ferromagnetism and superconductivity is rare due to the conflict between the anti-parallel spin arrangement within a Cooper pair and the parallel spin alignment in typical ferromagnets.",
-      "como_llegaron_ahi_en": "Here we show that both superconductivity and ferromagnetism exist within high mobility, two-dimensional electron gases (2DEGs) formed at the interface between (111) oriented surfaces of single crystals of the nonmagnetic band insulator…",
-      "para_que_sirve_en": "Notably, we could distinguish oxygen vacancy induced bulk magnetism in the KTO substrate from magnetism of the 2DEGs that likely arises from TiO6 octahedral tilting in the KTO/LTO interface.",
+      "published": "2026-12-22",
+      "que_han_descubierto": "Las encuestas de contactos sociales ya sabían que nos mezclamos de forma muy distinta según la edad, pero también hay diferencias claras entre personas de la misma edad: unas tienen muchos más contactos que otras.",
+      "como_llegaron_ahi": "Analizaron encuestas de contactos de Francia y Hong Kong en las que se midió varias veces a las mismas personas.",
+      "para_que_sirve": "Miden cuánto se reduce la duda sobre esas diferencias entre personas según el tamaño de la encuesta, y con eso dan una guía para diseñar mejor los próximos estudios de contactos.",
+      "que_han_descubierto_en": "Social contact surveys have established that mixing patterns differ substantially between age groups, but systematic differences in contact rates also exist between individuals within the same age group.",
+      "como_llegaron_ahi_en": "We analyse social contact survey data from France and Hong Kong with repeat measurements on the same participants.",
+      "para_que_sirve_en": "We quantify how uncertainty of the estimated between-individual heterogeneity scales with survey sample size, providing design guidance for future social contact studies.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.32500v1"
+      "source_url": "http://arxiv.org/abs/2612.37596v1"
     },
     {
-      "area": "Robótica",
-      "area_en": "Robotics",
-      "title_en": "Fast Online Learning for Magnetic Control",
-      "title_es": "Aprendizaje rápido en línea para control magnético",
-      "title_original": "Fast Online Learning for Magnetic Control",
+      "area": "Física de cada día",
+      "area_en": "Everyday physics",
+      "title_en": "A Multidimensional Kinetic-Continuum Framework for Sessile-Droplet Evaporation with Interfacial Temperature Discontinuity",
+      "title_es": "Un modelo nuevo para entender cómo se evapora una gota apoyada y por qué su superficie puede estar a otra temperatura",
+      "title_original": "A Multidimensional Kinetic-Continuum Framework for Sessile-Droplet Evaporation with Interfacial Temperature Discontinuity",
       "authors": [
-        "Dominik Berger",
-        "Jasan Zughaibi",
-        "Lucky Mohutsiwa",
-        "Denis von Arx"
+        "Aneeq Raheem",
+        "Osman Akdag",
+        "Yigit Akkus",
+        "Ali Sadaghiani"
       ],
-      "published": "2026-12-19",
-      "que_han_descubierto": "Los sistemas de navegación electromagnética proporcionan el ancho de banda de accionamiento necesario para el movimiento rápido, pero los efectos que son difíciles de modelar.",
-      "como_llegaron_ahi": "En comparación con el control de retroalimentación solo en las trayectorias invisibles, la llave aprendida permite un seguimiento simultáneo de posición de punta y orientación en un robot continuum magnético y reduce el error de posición…",
-      "para_que_sirve": "Combinado con un controlador de alto nivel, la llave aprendida también permite al robot continuo equilibrar una bola en su punta.",
-      "que_han_descubierto_en": "Electromagnetic navigation systems provide the actuation bandwidth needed for fast motion, but effects that are difficult to model, such as the elastic coupling of a continuum robot or nonlinearities of the magnetic field.",
-      "como_llegaron_ahi_en": "Compared with feedback control alone on unseen trajectories, the learned wrench enables simultaneous tip position and orientation tracking on a magnetic continuum robot and reduces the RMS tip position error from 4.5 to 1.2 mm at a peak…",
-      "para_que_sirve_en": "Combined with a higher-level controller, the learned wrench also enables the continuum robot to balance a ball on its tip.",
+      "published": "2026-12-22",
+      "que_han_descubierto": "Aunque se ha estudiado mucho, sigue habiendo discusión sobre si la superficie de un líquido que se evapora está más caliente o más fría que el vapor, y cuánto.",
+      "como_llegaron_ahi": "Sus simulaciones muestran que ese salto de temperatura puede ser hacia arriba o hacia abajo según de dónde llegue más calor, del líquido o del vapor, y que en una misma gota pueden pasar las dos cosas en sitios distintos.",
+      "para_que_sirve": "Esto explica por qué unos experimentos daban una cosa y otros la contraria: el salto de temperatura no es una propiedad fija de la superficie, depende de cómo llega el calor.",
+      "que_han_descubierto_en": "Despite extensive experimental and theoretical investigations, the sign and magnitude of the temperature discontinuity across evaporating liquid--vapor interfaces remain controversial.",
+      "como_llegaron_ahi_en": "The simulations show that positive and negative temperature jumps arise from the competition between liquid-side and vapor-side heat supply to the evaporating interface and can coexist at different locations along the same droplet…",
+      "para_que_sirve_en": "The results provide a mechanistic explanation for previously conflicting observations and demonstrate that interfacial temperature discontinuities are not intrinsic properties of the liquid-vapor interface.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.32465v1"
+      "source_url": "http://arxiv.org/abs/2612.37625v1"
     },
     {
-      "area": "Espacio y planetas",
-      "area_en": "Space and planets",
-      "title_en": "Competition between slantwise convection and baroclinic eddies in icy moon oceans: the role of ice shell thickness gradients",
-      "title_es": "Competencia entre la convección slantwise y los eddies baroclinicos en los océanos de luna helada: el papel de los gradientes de espesor de capa de hielo",
-      "title_original": "Competition between slantwise convection and baroclinic eddies in icy moon oceans: the role of ice shell thickness gradients",
+      "area": "Cerebro y vida",
+      "area_en": "Brain and life",
+      "title_en": "From Semblions to Language in the Motivated Emotional Mind Model",
+      "title_es": "De las primeras señales al lenguaje en un modelo de mente con emociones y motivaciones",
+      "title_original": "From Semblions to Language in the Motivated Emotional Mind Model",
       "authors": [
-        "Yaoxuan Zeng",
-        "Malte F. Jansen"
+        "Wieslaw L. Galus",
+        "Vladimir Veselov"
       ],
-      "published": "2026-12-19",
-      "que_han_descubierto": "La observación de los océanos de luna helada es difícil porque están escondidos bajo capas de hielo gruesas.",
-      "como_llegaron_ahi": "Por lo tanto, las observaciones de la geometría de los proyectiles de hielo pueden ayudar a limitar la dinámica oceánica.",
-      "para_que_sirve": "Para Enceladus y Titan, predicemos que los eddies baroclinicos dominan el transporte de calor oceánico, lo que sugiere que el transporte de calor oceánico por sí solo es poco probable que mantenga su geometría inferida de hielo actual.",
-      "que_han_descubierto_en": "Observing icy moon oceans is challenging because they are hidden beneath thick ice shells.",
-      "como_llegaron_ahi_en": "Therefore, observations of ice shell geometry may help constrain ocean dynamics.",
-      "para_que_sirve_en": "For Enceladus and Titan, we predict that baroclinic eddies dominate ocean heat transport, suggesting that ocean heat transport alone is unlikely to maintain their inferred present-day ice shell geometry.",
+      "published": "2026-12-22",
+      "que_han_descubierto": "Amplían un modelo de mente con emociones y motivaciones para describir cómo un agente con cuerpo aprende a pensar y a comunicarse.",
+      "como_llegaron_ahi": "Simularon tres fases de aprendizaje en un mundo inventado, con dos grupos independientes de 30 historias de aprendizaje cada uno.",
+      "para_que_sirve": "Los resultados invitan a comprobar cómo personas, animales y robots con cuerpo equilibran quedarse con lo aprendido y dejarse corregir, según lo fiable que sea la información nueva.",
+      "que_han_descubierto_en": "We extend the Motivated Emotional Mind (MEM) model to describe cognitive and communicative development in embodied agents.",
+      "como_llegaron_ahi_en": "We simulated three learning phases in a synthetic world using two independent sets of 30 learning histories.",
+      "para_que_sirve_en": "These results suggest testing how humans, animals and embodied robots balance content retention and responsiveness to correction as the reliability of evidence varies.",
       "source_name": "arXiv",
-      "source_url": "http://arxiv.org/abs/2612.31828v1"
+      "source_url": "http://arxiv.org/abs/2612.37634v1"
     }
   ]
 }
