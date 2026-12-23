@@ -2,7 +2,21 @@ name: Actualizar tres papers del día
 
 on:
   schedule:
-    - cron: "23 6 * * *"
+    # Cada mañana desde las 05:00 hora peninsular, todo el año, con
+    # reintentos: GitHub a veces retrasa o se salta un cron programado
+    # (el 2026-12-21 corrió 9 horas tarde y el 2026-12-22 no corrió).
+    # GitHub usa UTC: en invierno (CET) 05:00 Madrid = 04:00 UTC y en
+    # verano (CEST) = 03:00 UTC. La guarda de abajo deja correr solo
+    # los intentos que caigan entre las 05:00 y las 06:59 en Madrid, y
+    # scripts/update_papers.py no regenera si hoy ya está publicado,
+    # así que los reintentos no duplican papers ni newsletter.
+    - cron: "0 3 * * *"
+    - cron: "23 3 * * *"
+    - cron: "47 3 * * *"
+    - cron: "0 4 * * *"
+    - cron: "23 4 * * *"
+    - cron: "47 4 * * *"
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,25 +26,42 @@ jobs:
   actualizar:
     runs-on: ubuntu-latest
     steps:
+      - name: Guarda de hora peninsular (05:00-06:59 en Madrid)
+        run: |
+          HORA=$(TZ=Europe/Madrid date +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "RUN=true" >> "$GITHUB_ENV"
+          elif [ "$HORA" = "05" ] || [ "$HORA" = "06" ]; then
+            echo "RUN=true" >> "$GITHUB_ENV"
+          else
+            echo "RUN=false" >> "$GITHUB_ENV"
+            echo "Fuera de la ventana 05:00-06:59 en Madrid; este intento se salta."
+          fi
       - uses: actions/checkout@v4
+        if: env.RUN == 'true'
       - uses: actions/setup-python@v5
+        if: env.RUN == 'true'
         with:
           python-version: "3.12"
-      - name: Instalar traductor offline (gratis, sin clave)
+      - name: Instalar traductores (Google primero, Argos offline de respaldo)
+        if: env.RUN == 'true'
         run: pip install deep-translator "ctranslate2>=4,<5" "sentencepiece>=0.2,<0.3"
       - name: Cachear modelo de traducción
+        if: env.RUN == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/tu-guia-ia/translate-en_es
           key: argos-en-es-1
       - name: Generar las tres fichas de hoy
-        run: python scripts/update_papers.py
-      - name: Enviar newsletter
+        if: env.RUN == 'true'
+        run: TZ=Europe/Madrid python scripts/update_papers.py
+      - name: Enviar newsletter (gratuita, sin duplicar)
+        if: env.RUN == 'true'
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
         run: python scripts/send_newsletter.py
-
       - name: Guardar si cambió algo
+        if: env.RUN == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -38,6 +69,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Sin cambios hoy."
           else
-            git commit -m "Tres papers del día $(date -u +%F)"
+            git commit -m "Tres papers del día $(TZ=Europe/Madrid date +%F)"
             git push
           fi
